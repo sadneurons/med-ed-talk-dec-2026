@@ -108,50 +108,163 @@ roche_support = re.sub(
     ".reveal section.roche-light",
     roche_support,
 )
+roche_support += r"""
+
+/* Final dark-stage adaptation for the original NHS evidence components. */
+.reveal section.roche-light,
+.reveal section.roche-light .stat-callout,
+.reveal section.roche-light table,
+.reveal section.roche-light .report-card {
+  background-color: var(--bg);
+  color: var(--text);
+}
+.reveal section.roche-light .columns {
+  color: var(--text);
+}
+.reveal section.roche-light h1,
+.reveal section.roche-light h2,
+.reveal section.roche-light h3,
+.reveal section.roche-light h4,
+.reveal section.roche-light .text-blue,
+.reveal section.roche-light .text-dark {
+  color: var(--primary);
+}
+.reveal section.roche-light :is(p, li, td, .stat-label, .source, .caption, figcaption) {
+  color: var(--text);
+}
+.reveal section.roche-light :is(.source, .caption, figcaption, .muted, .report-tag, .report-foot) {
+  color: var(--text-muted);
+}
+.reveal section.roche-light .stat-callout {
+  background: #162235;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #26364D;
+}
+.reveal section.roche-light .stat-callout .stat-value { color: var(--stat, var(--primary)); }
+.reveal section.roche-light table th {
+  color: #0A1120;
+  background: var(--primary);
+}
+.reveal section.roche-light table td { border-color: #33425A; }
+.reveal section.roche-light tbody tr:nth-child(even) { background: #162235; }
+.reveal section.roche-light tr.highlight td { background: #102B3D; }
+.reveal section.roche-light :is(.card, .info-box, .finding-box, .success-box,
+  .warning-box, .limitation-box, .alert-box, .note-box, .report-card) {
+  background: #162235;
+  border-color: var(--rule);
+  color: var(--text);
+  box-shadow: none;
+}
+.reveal section.roche-light :is(.finding-box, .success-box, .warning-box,
+  .limitation-box, .alert-box, .note-box) {
+  border-left-width: 8px;
+}
+.reveal section.roche-light .finding-box { border-left-color: var(--primary); }
+.reveal section.roche-light .success-box { border-left-color: var(--nhs-green); }
+.reveal section.roche-light .warning-box { border-left-color: var(--nhs-orange); }
+.reveal section.roche-light .alert-box { border-left-color: var(--nhs-red); }
+.reveal section.roche-light .box-title { color: var(--primary); }
+.reveal section.roche-light .report-value { color: var(--ink); }
+.reveal section.roche-light .report-band.high {
+  background: #3B1D22;
+  color: #FF8A82;
+  border-color: var(--nhs-red);
+}
+.reveal section.roche-light .report-scale .lo {
+  background: #123323;
+  color: #B8F1C8;
+}
+.reveal section.roche-light .report-scale .mid {
+  background: #463716;
+  color: #FFE29A;
+}
+.reveal section.roche-light .report-scale .hi {
+  background: #3B1D22;
+  color: #FFAAA5;
+}
+
+/* White-backed source artwork is deliberately framed, never a slide-wide mode. */
+.reveal section.roche-light .paper,
+.reveal section.roche-light figure:not(.paper-col) > img,
+.reveal section.roche-light > img,
+.reveal section.roche-light .columns figure > img,
+.reveal section.roche-light .card-white img {
+  background: #F7F9FA;
+  border-radius: 5px;
+  box-shadow: 0 0 0 8px #F7F9FA;
+}
+.reveal section.roche-light .paper-flip .paper-back,
+.reveal section.roche-light .paper-flip .paper-front,
+.reveal section.roche-light .paper-flip .paper-flap {
+  color: #212B32;
+}
+.reveal section.roche-light .paper-flip .paper-back .paper-headline,
+.reveal section.roche-light .paper-flip .paper-back .paper-headline strong {
+  color: #212B32;
+}
+.reveal section.roche-light iframe.journey-frame {
+  border: 1px solid #33425A;
+  background: #F7F9FA;
+  box-shadow: 0 0 0 8px #162235;
+}
+
+/* Keep the whole deck's chrome visually continuous. */
+.reveal-viewport { background: #0A1120; }
+.reveal .footer { color: #8A99AD; }
+.reveal .controls { color: #41B6E6; }
+.reveal section.roche-light > h2 {
+  font-size: 17px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8A99AD;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+"""
 
 bridge = r"""
-/* Light NHS evidence slides, with the original slide markup and behaviour intact. */
+/* One dark stage for every slide; source-deck structures remain intact. */
 .reveal section.roche-light {
-  --nhs-blue: #005EB8;
-  --nhs-bright-blue: #0072CE;
-  --nhs-dark-blue: #003087;
+  --nhs-blue: #41B6E6;
+  --nhs-bright-blue: #41B6E6;
+  --nhs-dark-blue: #41B6E6;
   --nhs-light-blue: #41B6E6;
   --nhs-aqua-blue: #00A9CE;
-  --nhs-mid-grey: #768692;
-  --nhs-pale-grey: #E8EDEE;
-  --nhs-dark-grey: #425563;
+  --nhs-mid-grey: #8A99AD;
+  --nhs-pale-grey: #33425A;
+  --nhs-dark-grey: #B6C1CF;
   --nhs-white: #FFFFFF;
-  --nhs-black: #231F20;
-  --nhs-green: #009639;
-  --nhs-dark-green: #006747;
+  --nhs-black: #0A1120;
+  --nhs-green: #5CC878;
+  --nhs-dark-green: #5CC878;
   --nhs-light-green: #78BE20;
   --nhs-aqua-green: #00A499;
-  --nhs-orange: #ED8B00;
-  --nhs-red: #DA291C;
-  --nhs-dark-red: #8A1538;
-  --nhs-purple: #330072;
-  --nhs-pink: #AE2573;
+  --nhs-orange: #F08A3C;
+  --nhs-red: #FF5A4F;
+  --nhs-dark-red: #FF5A4F;
+  --nhs-purple: #9B8CFF;
+  --nhs-pink: #E86AA6;
   --nhs-warm-yellow: #FFB81C;
   --nhs-yellow: #FAE100;
-  --text: #212B32;
-  --text-muted: #4C6272;
+  --text: #F2F4F5;
+  --text-muted: #8A99AD;
   --text-invert: #FFFFFF;
-  --bg: #FFFFFF;
-  --bg-alt: #F0F4F5;
-  --rule: #D8DDE0;
-  --primary: #005EB8;
-  --primary-dark: #003087;
-  --link: #005EB8;
-  --tint-blue: #E6EFF8;
-  --tint-green: #E5F4EB;
-  --tint-orange: #FDF3E5;
-  --tint-red: #FBEAE8;
-  --tint-purple: #EBE5F1;
-  --tint-aqua: #E5F6F5;
+  --bg: #0A1120;
+  --bg-alt: #162235;
+  --rule: #33425A;
+  --primary: #41B6E6;
+  --primary-dark: #41B6E6;
+  --link: #41B6E6;
+  --tint-blue: #102B3D;
+  --tint-green: #123323;
+  --tint-orange: #3A2817;
+  --tint-red: #3B1D22;
+  --tint-purple: #29213D;
+  --tint-aqua: #123434;
   --radius: 6px;
   --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
-  background: #FFFFFF;
-  color: #212B32;
+  background: #0A1120;
+  color: #F2F4F5;
   padding: 0 8px;
 }
 .reveal section.roche-light > h2 {
@@ -165,7 +278,7 @@ bridge = r"""
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-transform: none;
-  color: #005EB8;
+  color: #41B6E6;
   margin: 0 0 20px;
 }
 .reveal section.roche-light p,
@@ -173,8 +286,8 @@ bridge = r"""
 .reveal section.roche-light h3 {
   font-family: Frutiger, "Frutiger LT Std", Arial, Helvetica, sans-serif;
 }
-.reveal section.roche-light h3 { color: #003087; }
-.reveal section.roche-light a { color: #005EB8; }
+.reveal section.roche-light h3 { color: #41B6E6; }
+.reveal section.roche-light a { color: #41B6E6; }
 .reveal section.roche-light img { max-width: 100%; max-height: 500px; }
 """
 
