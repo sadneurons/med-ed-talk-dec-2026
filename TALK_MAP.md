@@ -1,82 +1,88 @@
-# Talk map
+# Friday Medical Education talk
 
-## Audience and timing
+## Principle
 
-Medical Education, 40 minutes speaking plus 10 minutes discussion.
+The slide bodies, animations, figures, speaker notes and interactive content below
+are taken verbatim from the Roche Dublin and Alzheimer's Society executive decks.
+Only their order has changed. A Roche slide marked with the light NHS treatment and
+an executive-deck slide marked with the dark treatment are deliberate visual
+signposts: evidence and interpretation, then narrative and implementation.
 
-The audience is mixed, so the talk combines clinical decision-making, diagnostic biomarker interpretation, local service implementation and research translation. Sponsor-specific framing has been removed.
+## Sequence for 40 minutes
 
-## Narrative
+### 1. One patient and the case for change — 8 minutes
 
-### 1. One patient exposes the pathway (7 minutes)
+1. Disclosures
+2. Harpurhey
+3. Composite case
+4. Usual route
+5. Breast lump
+6. CSF access
 
-1. From uncertainty to action
-2. Disclosures
-3. Three questions
-4. Maisie
-5. The usual route
-6. The same patient, a different disease
+### 2. What better information changes — 9 minutes
 
-**Purpose:** establish the emotional and clinical problem before introducing technology. The breast-lump comparison creates a standard for pathway speed and biological definition without implying the diseases are identical.
+7. Accuracy of clinical diagnosis and effect of amyloid PET
+8. Change in diagnosis and management after amyloid PET (IDEAS)
+9. Waiting times in UK memory assessment services, 2019 to 2025
+10. GMMH memory clinics: waiting times and deprivation
 
-### 2. Why a biomarker can matter (9 minutes)
+### 3. Building the local service — 8 minutes
 
-7. Biology changes decisions
-8. Greater Manchester is the test
-9. The service is already late
-10. Start with one room
-11. Make the result local
-12. Who is actually eligible?
+11. First procedure
+12. Local laboratory
+13. ATT treatment eligibility among referrals to the Manchester Brain Health Clinic
+14. Properties of a good biomarker and how a cut-off is set
 
-**Purpose:** move from need to evidence and implementation. Local population data and service results stop this becoming a generic biomarker lecture.
+### 4. Safe use of biomarkers — 10 minutes
 
-### 3. How to use a biomarker safely (12 minutes)
+15. Two cut-offs for plasma pTau217: an interactive model
+16. Pre-test probability: an interactive model
+17. Vignette 1: a consumer blood test result
+18. Vignette 1: CSF result and what it means
+19. Vignette 2: trial screening without a lumbar puncture
+20. Vignette 2: what the blood test changed
 
-13. Before ordering the test
-14. Two cut-offs are safer than one
-15. The prior probability matters
-16. The consumer test problem
-17. A blood test can remove a barrier
+### 5. From a clinic to a translational programme — 8 minutes
 
-**Purpose:** teach an actionable framework: intended use, analytical validity, prior probability, assay-specific thresholds, and handling uncertain results. The interactive slides are used to make the teaching memorable rather than as decoration.
+21. Blood flow
+22. Artery model
+23. Two strands
+24. Joint clinic
+25. Navigate measures
+26. BHC route
+27. The partnership
 
-### 4. What the Manchester model changes (9 minutes)
+### 6. Close — 3 minutes
 
-18. Most patients still need something else
-19. From mechanism to measure
-20. Build one clinic, not five hand-offs
-21. What a partnership makes possible
-22. A route designed around Maisie
+28. Take-home messages
+29. Questions
 
-**Purpose:** widen the service beyond anti-amyloid treatment eligibility. The programme connects clinical phenotype, vascular biology, local imaging, blood sampling and research.
+## Presentation notes
 
-### 5. Educational close (3 minutes)
+- The Roche-derived evidence slides retain their original light NHS layout.
+- The Alzheimer's Society-derived narrative slides retain the original dark visual
+  system and yellow "one" motif.
+- The alternation is intentional: light slides are for evidence; dark slides are for
+  the Manchester story.
+- Preserve all speaker notes and reveal fragments. Run through the deck in the
+  speaker view (`S`) before delivery.
 
-23. What to teach
-24. Four take-homes
-25. Questions
+## Required checks
 
-**Purpose:** give the audience a compact practice framework and return to the patient.
+1. Confirm that all treatment, NICE and commissioning statements are current.
+2. Confirm the "220" diagnosis count and any other figures marked `CHECK` in notes.
+3. Confirm the route diagram's modelled timings before presenting them as current.
+4. Test the two interactive biomarker models in the venue browser.
+5. Confirm image permissions for the Harpurhey, laboratory and clinic photographs.
 
-## Visual language
+## Rebuilding
 
-- A dark navy stage, NHS blue for service and action, yellow for the focal patient or decision, pink for laboratory science, and green for partnership.
-- One dominant visual per slide.
-- Statistics are grouped, not embedded in dense prose.
-- Speaker notes contain explanations and caveats; slides carry the narrative.
-- Interactive models are limited to the two places where interaction teaches the point.
+Run:
 
-## Source merge
+```bash
+python3 build_deck.py
+quarto render
+```
 
-- The Roche deck contributes the evidence, population, biomarker framework, local waits, interactive models and clinical cases.
-- The Alzheimer's Society executive deck contributes Maisie, the pathway comparisons, service origin story, laboratory-to-clinic story and partnership narrative.
-- Duplicate content, fundraising emphasis, sponsor-specific branding, and unneeded backup slides are excluded.
-
-## Checks before presenting
-
-1. Confirm that all NICE and licensing statements are current on 18 December 2026.
-2. Replace modelled pathway timings with measured values if available.
-3. Confirm local cohort counts and treatment-eligibility figures.
-4. Confirm that the Greenstein laboratory captions and interpretation remain approved.
-5. Test both interactive slides with the venue network and browser.
-6. Check image permissions, especially the historical Harpurhey photograph and MRI photograph.
+`build_deck.py` extracts the selected source slides from the two original decks
+without rewriting their contents.

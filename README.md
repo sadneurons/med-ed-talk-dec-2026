@@ -1,23 +1,21 @@
 # Medical Education Talk — December 2026
 
-Reveal.js presentation combining material from the Roche Dublin and Alzheimer's Society executive talks into one 40-minute clinical education narrative.
+Reveal.js presentation interleaving existing slides from the Roche Dublin and
+Alzheimer's Society executive decks. Source slide bodies, notes, figures and
+animations are preserved; the deck is changed by ordering and visual signposting
+rather than rewriting.
 
 ## View
 
-After GitHub Pages is enabled, open:
+https://sadneurons.github.io/med-ed-talk-dec-2026/
 
-`https://sadneurons.github.io/med-ed-talk-dec-2026/`
-
-## Edit
-
-The presentation source is in `index.qmd`. Speaker notes are included with each slide and can be opened with `S` in the rendered deck.
+## Rebuild
 
 ```bash
+python3 build_deck.py
 quarto render
 ```
 
-The rendered site is written to `docs/` and is the directory published by GitHub Pages.
+`docs/` is published through GitHub Pages.
 
-## Talk map
-
-See `TALK_MAP.md` for timing, narrative decisions and pre-presentation checks.
+See `TALK_MAP.md` for the exact 40-minute sequence.

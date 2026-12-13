@@ -200,3 +200,632 @@ body.laser-on, body.laser-on * { cursor: none !important; }
 
 .reveal .slides section.tight table { font-size: 21px; margin-top: 12px; }
 .reveal .slides section.tight table td, .reveal .slides section.tight table th { padding: 7px 14px 7px 0; }
+
+
+/* Light NHS evidence slides, with the original slide markup and behaviour intact. */
+.reveal section.roche-light {
+  --nhs-blue: #005EB8;
+  --nhs-bright-blue: #0072CE;
+  --nhs-dark-blue: #003087;
+  --nhs-light-blue: #41B6E6;
+  --nhs-aqua-blue: #00A9CE;
+  --nhs-mid-grey: #768692;
+  --nhs-pale-grey: #E8EDEE;
+  --nhs-dark-grey: #425563;
+  --nhs-white: #FFFFFF;
+  --nhs-black: #231F20;
+  --nhs-green: #009639;
+  --nhs-dark-green: #006747;
+  --nhs-light-green: #78BE20;
+  --nhs-aqua-green: #00A499;
+  --nhs-orange: #ED8B00;
+  --nhs-red: #DA291C;
+  --nhs-dark-red: #8A1538;
+  --nhs-purple: #330072;
+  --nhs-pink: #AE2573;
+  --nhs-warm-yellow: #FFB81C;
+  --nhs-yellow: #FAE100;
+  --text: #212B32;
+  --text-muted: #4C6272;
+  --text-invert: #FFFFFF;
+  --bg: #FFFFFF;
+  --bg-alt: #F0F4F5;
+  --rule: #D8DDE0;
+  --primary: #005EB8;
+  --primary-dark: #003087;
+  --link: #005EB8;
+  --tint-blue: #E6EFF8;
+  --tint-green: #E5F4EB;
+  --tint-orange: #FDF3E5;
+  --tint-red: #FBEAE8;
+  --tint-purple: #EBE5F1;
+  --tint-aqua: #E5F6F5;
+  --radius: 6px;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  background: #FFFFFF;
+  color: #212B32;
+  padding: 0 8px;
+}
+.reveal section.roche-light > h2 {
+  position: static;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  font-family: Frutiger, "Frutiger LT Std", Arial, Helvetica, sans-serif;
+  font-size: 42px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #005EB8;
+  margin: 0 0 20px;
+}
+.reveal section.roche-light p,
+.reveal section.roche-light li,
+.reveal section.roche-light h3 {
+  font-family: Frutiger, "Frutiger LT Std", Arial, Helvetica, sans-serif;
+}
+.reveal section.roche-light h3 { color: #003087; }
+.reveal section.roche-light a { color: #005EB8; }
+.reveal section.roche-light img { max-width: 100%; max-height: 500px; }
+
+/* ================================================================
+   5. LAYOUT
+   ================================================================ */
+.reveal section.roche-light .cols { display: flex; gap: 1.6em; align-items: flex-start; }
+.reveal section.roche-light .cols > * { flex: 1; min-width: 0; }
+.reveal section.roche-light .cols > .narrow { flex: 0.65; }
+.reveal section.roche-light .cols > .wide { flex: 1.35; }
+.reveal section.roche-light .cols.middle { align-items: center; }
+
+.reveal section.roche-light .grid-2, .reveal section.roche-light .grid-3, .reveal section.roche-light .grid-4 { display: grid; gap: 0.8em; }
+.reveal section.roche-light .grid-2 { grid-template-columns: repeat(2, 1fr); }
+.reveal section.roche-light .grid-3 { grid-template-columns: repeat(3, 1fr); }
+.reveal section.roche-light .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ================================================================
+   6. BOXES AND CALLOUTS
+   ================================================================ */
+.reveal section.roche-light .card,
+.reveal section.roche-light .info-box,
+.reveal section.roche-light .finding-box,
+.reveal section.roche-light .success-box,
+.reveal section.roche-light .warning-box,
+.reveal section.roche-light .limitation-box,
+.reveal section.roche-light .alert-box,
+.reveal section.roche-light .note-box {
+  --box: var(--nhs-blue);
+  --box-bg: var(--tint-blue);
+  background: var(--box-bg);
+  border-left: 8px solid var(--box);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0.55em 0.9em;
+  margin: 0.5em 0;
+  font-size: 0.85em;
+}
+.reveal section.roche-light .card         { --box: var(--nhs-mid-grey);   --box-bg: var(--bg-alt); }
+.reveal section.roche-light .finding-box  { --box: var(--nhs-dark-blue);  --box-bg: var(--tint-blue); }
+.reveal section.roche-light .success-box  { --box: var(--nhs-green);      --box-bg: var(--tint-green); }
+.reveal section.roche-light .warning-box,
+.reveal section.roche-light .limitation-box { --box: var(--nhs-orange);   --box-bg: var(--tint-orange); }
+.reveal section.roche-light .alert-box    { --box: var(--nhs-red);        --box-bg: var(--tint-red); }
+.reveal section.roche-light .note-box     { --box: var(--nhs-purple);     --box-bg: var(--tint-purple); }
+
+.reveal section.roche-light .box-title {
+  font-weight: 700;
+  color: var(--box);
+  margin-bottom: 0.2em;
+}
+.reveal section.roche-light .warning-box .box-title,
+.reveal section.roche-light .limitation-box .box-title { color: #A35F00; }
+.reveal section.roche-light :is(.card, .info-box, .finding-box, .success-box, .warning-box, .limitation-box, .alert-box, .note-box) > :last-child { margin-bottom: 0; }
+
+/* Solid panel: white text on NHS Blue (care-card style) */
+.reveal section.roche-light .panel {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--tint-blue);
+  margin: 0.5em 0;
+  font-size: 0.85em;
+}
+.reveal section.roche-light .panel > .panel-title {
+  background: var(--panel, var(--nhs-blue));
+  color: var(--text-invert);
+  font-weight: 700;
+  padding: 0.35em 0.9em;
+}
+.reveal section.roche-light .panel > .panel-body { padding: 0.55em 0.9em; }
+.reveal section.roche-light .panel.green  { --panel: var(--nhs-green);     background: var(--tint-green); }
+.reveal section.roche-light .panel.red    { --panel: var(--nhs-red);       background: var(--tint-red); }
+.reveal section.roche-light .panel.dark   { --panel: var(--nhs-dark-blue); }
+.reveal section.roche-light .panel.aqua   { --panel: var(--nhs-aqua-green); background: var(--tint-aqua); }
+.reveal section.roche-light .panel.purple { --panel: var(--nhs-purple);    background: var(--tint-purple); }
+
+/* Boxes on coloured slides */
+.reveal section.roche-light :is(section.blue-slide, section.dark-slide, section.section-slide, section#title-slide)
+  :is(.card, .info-box, .finding-box, .success-box, .warning-box, .limitation-box, .alert-box, .note-box, .panel) {
+  color: var(--text);
+}
+
+/* ================================================================
+   7. STATS, TAGS, TABLES, FIGURES
+   ================================================================ */
+.reveal section.roche-light .stat-row { display: flex; gap: 1em; margin: 0.6em 0; }
+.reveal section.roche-light .stat-row > * { flex: 1; }
+.reveal section.roche-light .stat-callout {
+  border-top: 6px solid var(--stat, var(--nhs-blue));
+  background: var(--bg-alt);
+  padding: 0.5em 0.7em;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.reveal section.roche-light .stat-callout .stat-value {
+  font-size: 2.2em;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--stat, var(--nhs-blue));
+}
+.reveal section.roche-light .stat-callout .stat-label { font-size: 0.65em; color: var(--text-muted); margin-top: 0.2em; }
+.reveal section.roche-light .stat-callout.small-stat { margin-bottom: 0.4em; padding: 0.35em 0.6em; }
+.reveal section.roche-light .stat-callout.small-stat .stat-value { font-size: 1.45em; }
+.reveal section.roche-light .stat-row.compact { margin: 0.3em 0; }
+.reveal section.roche-light .stat-row.compact .stat-callout { padding: 0.3em 0.6em; border-top-width: 4px; }
+.reveal section.roche-light .stat-row.compact .stat-value { font-size: 1.45em; }
+.reveal section.roche-light .stat-callout.green  { --stat: var(--nhs-green); }
+.reveal section.roche-light .stat-callout.orange { --stat: #C77400; }
+.reveal section.roche-light .stat-callout.red    { --stat: var(--nhs-red); }
+.reveal section.roche-light .stat-callout.dark   { --stat: var(--nhs-dark-blue); }
+.reveal section.roche-light .stat-callout.purple { --stat: var(--nhs-purple); }
+.reveal section.roche-light :is(section.blue-slide, section.dark-slide) .stat-callout { background: var(--nhs-white); }
+
+/* Tags (NHS.UK tag style) */
+.reveal section.roche-light .tag {
+  display: inline-block;
+  padding: 0.15em 0.55em;
+  font-size: 0.65em;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: var(--tint-blue);
+  color: var(--nhs-dark-blue);
+  vertical-align: middle;
+}
+.reveal section.roche-light .tag.green  { background: var(--tint-green);  color: var(--nhs-dark-green); }
+.reveal section.roche-light .tag.orange { background: var(--tint-orange); color: #7A4700; }
+.reveal section.roche-light .tag.red    { background: var(--tint-red);    color: var(--nhs-dark-red); }
+.reveal section.roche-light .tag.purple { background: var(--tint-purple); color: var(--nhs-purple); }
+.reveal section.roche-light .tag.grey   { background: var(--nhs-pale-grey); color: var(--nhs-dark-grey); }
+.reveal section.roche-light .tag.solid  { background: var(--nhs-blue); color: var(--nhs-white); border-color: var(--nhs-blue); }
+
+/* Tables */
+.reveal section.roche-light table { border-collapse: collapse; margin: 0.5em 0; font-size: 0.75em; width: 100%; }
+.reveal section.roche-light table th {
+  background: var(--nhs-blue);
+  color: var(--text-invert);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.4em 0.7em;
+}
+.reveal section.roche-light table td { padding: 0.35em 0.7em; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.reveal section.roche-light tbody tr:nth-child(even) { background: var(--bg-alt); }
+.reveal section.roche-light tr.highlight td { background: var(--tint-blue); font-weight: 700; }
+.reveal section.roche-light :is(th, td).num { text-align: right; font-variant-numeric: tabular-nums; }
+.reveal section.roche-light table.compact { font-size: 0.62em; }
+.reveal section.roche-light table.auto { width: auto; }
+.reveal section.roche-light :is(section.blue-slide, section.dark-slide) table { background: var(--nhs-white); color: var(--text); }
+.reveal section.roche-light :is(section.blue-slide, section.dark-slide) th { background: var(--nhs-dark-blue); }
+
+/* Figures */
+.reveal section.roche-light figure { margin: 0.3em 0; text-align: center; }
+.reveal section.roche-light figure img { display: block; margin: 0 auto; }
+.reveal section.roche-light figcaption,
+.reveal section.roche-light .caption { font-size: 0.6em; color: var(--text-muted); margin-top: 0.4em; }
+.reveal section.roche-light .source {
+  display: block;
+  line-height: 1.3;
+  font-size: 0.5em;
+  color: var(--text-muted);
+  margin-top: 0.6em;
+}
+.reveal section.roche-light img.framed { border: 1px solid var(--rule); border-radius: var(--radius); }
+.reveal section.roche-light :is(section.blue-slide, section.dark-slide, section.section-slide) :is(.source, .caption, figcaption) { color: rgba(255, 255, 255, 0.8); }
+
+/* ================================================================
+   8. FLOW / TIMELINE
+   ================================================================ */
+/* Pathway steps: <div class="flow"><div class="step">…</div>…</div> */
+.reveal section.roche-light .flow { display: flex; align-items: stretch; gap: 1.4em; margin: 0.6em 0; }
+.reveal section.roche-light .flow .step {
+  flex: 1;
+  position: relative;
+  background: var(--tint-blue);
+  border-top: 6px solid var(--nhs-blue);
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0.5em 0.7em;
+  font-size: 0.7em;
+}
+.reveal section.roche-light .flow .step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1.45em;
+  transform: translateY(-50%);
+  border: 0.55em solid transparent;
+  border-left-color: var(--nhs-mid-grey);
+}
+.reveal section.roche-light .flow .step .step-title { font-weight: 700; color: var(--nhs-dark-blue); margin-bottom: 0.2em; }
+.reveal section.roche-light .flow .step.done    { border-top-color: var(--nhs-green);  background: var(--tint-green); }
+.reveal section.roche-light .flow .step.current { border-top-color: var(--nhs-orange); background: var(--tint-orange); }
+.reveal section.roche-light .flow .step.muted   { border-top-color: var(--nhs-mid-grey); background: var(--bg-alt); color: var(--text-muted); }
+
+/* Timeline: <div class="timeline"><div class="timepoint done">…</div>…</div> */
+.reveal section.roche-light .timeline { display: flex; position: relative; margin: 1em 0; }
+.reveal section.roche-light .timeline::before {
+  content: "";
+  position: absolute;
+  top: 9px; left: 0; right: 0;
+  height: 4px;
+  background: var(--nhs-pale-grey);
+}
+.reveal section.roche-light .timeline .timepoint { flex: 1; position: relative; padding: 34px 0.6em 0 0; font-size: 0.68em; }
+.reveal section.roche-light .timeline .timepoint::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 22px; height: 22px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--nhs-white);
+  border: 4px solid var(--nhs-mid-grey);
+}
+.reveal section.roche-light .timeline .timepoint.done::before    { background: var(--nhs-blue); border-color: var(--nhs-blue); }
+.reveal section.roche-light .timeline .timepoint.current::before { border-color: var(--nhs-blue); box-shadow: 0 0 0 4px var(--tint-blue); }
+.reveal section.roche-light .timeline .tp-label { font-weight: 700; color: var(--nhs-dark-blue); }
+.reveal section.roche-light .timeline .tp-detail { color: var(--text-muted); }
+
+/* ================================================================
+   9. CODE, MATHS, UTILITIES
+   ================================================================ */
+.reveal section.roche-light code { font-family: var(--font-mono); font-size: 0.85em; }
+.reveal section.roche-light :not(pre) > code {
+  background: var(--nhs-pale-grey);
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+.reveal section.roche-light pre {
+  font-size: 0.6em;
+  line-height: 1.45;
+  margin: 0.5em 0;
+  border-radius: var(--radius);
+  box-shadow: none;
+  width: 100%;
+}
+.reveal section.roche-light pre code { padding: 0.8em 1em; border-radius: var(--radius); max-height: 440px; }
+
+.reveal section.roche-light .katex-display { margin: 0.5em 0; }
+
+/* Text utilities */
+.reveal section.roche-light .small   { font-size: 0.8em; }
+.reveal section.roche-light .smaller { font-size: 0.65em; }
+.reveal section.roche-light .muted   { color: var(--text-muted); }
+.reveal section.roche-light .text-center { text-align: center; }
+.reveal section.roche-light .right   { text-align: right; }
+
+.reveal section.roche-light .nowrap  { white-space: nowrap; }
+.reveal section.roche-light .lead    { font-size: 1.15em; color: var(--text-muted); }
+
+.reveal section.roche-light .text-blue   { color: var(--nhs-blue); }
+.reveal section.roche-light .text-dark   { color: var(--nhs-dark-blue); }
+.reveal section.roche-light .text-green  { color: var(--nhs-green); }
+.reveal section.roche-light .text-orange { color: #C77400; }
+.reveal section.roche-light .text-red    { color: var(--nhs-red); }
+.reveal section.roche-light .text-purple { color: var(--nhs-purple); }
+.reveal section.roche-light .text-pink   { color: var(--nhs-pink); }
+
+.reveal section.roche-light mark,
+.reveal section.roche-light .hl { background: var(--nhs-yellow); color: var(--nhs-black); padding: 0 0.15em; }
+
+/* Fragment that turns NHS Blue when revealed */
+.reveal section.roche-light .fragment.highlight-nhs { opacity: 1; visibility: inherit; }
+.reveal section.roche-light .fragment.highlight-nhs.visible { color: var(--nhs-blue); font-weight: 700; }
+
+/* Palette swatches (style-guide slide) */
+.reveal section.roche-light .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.reveal section.roche-light .swatch {
+  height: 62px;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #FFFFFF;
+  background: var(--c);
+}
+.reveal section.roche-light .swatch.on-light { color: var(--nhs-black); }
+.reveal section.roche-light .swatch.outlined { border: 1px solid var(--rule); }
+
+/* Print / PDF export */
+@media print {
+  .reveal section.roche-light::before { display: none; }
+}
+
+/* ================================================================
+   10. QUARTO MARKDOWN HELPERS
+   Spans written as [text]{.class} that should sit on their own line
+   ================================================================ */
+.reveal section.roche-light :is(.box-title, .stat-value, .stat-label, .step-title, .tp-label, .tp-detail, .key-message, .section-number) { display: block; }
+.reveal section.roche-light :is(.panel-title, .panel-body, .step, .timepoint, .stat-callout) > p { margin: 0; }
+
+/* ================================================================
+   11. PAGE-CURL PAPERS
+   Each .paper is a reveal fragment. Its front page is peeled away from
+   the bottom-right corner: --peel is the distance the fold has travelled
+   from that corner, .paper-front is clipped along the fold and
+   .paper-flap is the underside of the page folded back over it.
+   ================================================================ */
+@property --peel {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.reveal section.roche-light .paper-flip { display: flex; justify-content: center; gap: 48px; margin-top: 4px; }
+.reveal section.roche-light .paper-col { margin: 0; }
+.reveal section.roche-light .paper-col figcaption { text-align: center; margin-top: 8px; }
+.reveal section.roche-light .paper {
+  position: relative;
+  width: 560px;
+  height: 500px;
+  --peel: 34px; /* small dog-ear before the click */
+  transition: --peel 1.7s cubic-bezier(0.5, 0.05, 0.3, 1);
+}
+.reveal section.roche-light .slides section .fragment.page-turn { opacity: 1; visibility: inherit; }
+.reveal section.roche-light .fragment.page-turn.visible { --peel: 1100px; } /* past width + height: fully peeled */
+.reveal section.roche-light .paper-back,
+.reveal section.roche-light .paper-front,
+.reveal section.roche-light .paper-flap {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  background: var(--nhs-white);
+}
+.reveal section.roche-light .paper-back {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+.reveal section.roche-light .paper-back .paper-headline {
+  margin: 0 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--nhs-blue);
+  font-size: 0.6em;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+.reveal section.roche-light .paper-back .paper-headline strong { color: var(--nhs-dark-blue); font-size: 1.25em; }
+.reveal section.roche-light .paper img { display: block; margin: 0; max-width: none; max-height: none; }
+.reveal section.roche-light .paper-back img { width: 100%; flex: 1; min-height: 0; object-fit: contain; }
+/* The sheet carries the shadow, so it follows the clipped shapes */
+.reveal section.roche-light .paper-sheet {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 6px 10px rgba(33, 43, 50, 0.3));
+  pointer-events: none;
+}
+.reveal section.roche-light .paper-front {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), calc(100% - var(--peel)) 100%, 0 100%);
+}
+.reveal section.roche-light .paper-front img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.reveal section.roche-light .paper-flap {
+  background: linear-gradient(315deg, #C9D1D6 0%, #EEF1F3 45%, #FFFFFF 100%);
+  clip-path: polygon(
+    calc(100% - var(--peel)) 100%,
+    100% calc(100% - var(--peel)),
+    calc(100% - var(--peel)) calc(100% - var(--peel))
+  );
+}
+@media print {
+  .reveal section.roche-light .paper-sheet { display: none; }
+}
+
+/* ================================================================
+   12. MULTI-ROW HISTORY TIMELINE
+   ::: {.tl-row} > ::: {.tl-phase} + ::: {.tl-track} with six
+   [[date]{.tl-date} text]{.tl-pt .above|.below} points per track.
+   Add .planned to a point for an open marker.
+   ================================================================ */
+.reveal section.roche-light .tl-row { display: flex; align-items: center; gap: 28px; margin: 0; }
+.reveal section.roche-light .tl-phase { flex: 0 0 168px; line-height: 1.15; }
+.reveal section.roche-light .tl-phase p { margin: 0; font-size: 0.5em; color: var(--text-muted); }
+.reveal section.roche-light .tl-phase strong { display: block; font-size: 1.5em; color: var(--text); }
+.reveal section.roche-light .tl-track { position: relative; flex: 1; height: 158px; margin-right: 8px; }
+.reveal section.roche-light .tl-track::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--nhs-mid-grey);
+}
+.reveal section.roche-light .tl-track p { margin: 0; }
+.reveal section.roche-light .tl-pt {
+  position: absolute;
+  width: 250px;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 0.47em;
+  line-height: 1.25;
+  color: var(--text);
+}
+.reveal section.roche-light .tl-pt.above { bottom: calc(50% + 15px); }
+.reveal section.roche-light .tl-pt.below { top: calc(50% + 15px); }
+.reveal section.roche-light .tl-pt::before { /* the marker on the line */
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 16px; height: 16px;
+  margin-left: -8px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--nhs-blue);
+  border: 2px solid var(--nhs-blue);
+}
+.reveal section.roche-light .tl-pt.above::before { top: calc(100% + 7px); }
+.reveal section.roche-light .tl-pt.below::before { bottom: calc(100% + 7px); }
+.reveal section.roche-light .tl-pt .tl-date { display: block; font-weight: 700; font-size: 1.1em; color: var(--nhs-dark-blue); }
+.reveal section.roche-light .tl-pt:nth-child(1) { left: 0; transform: none; text-align: left; }
+.reveal section.roche-light .tl-pt:nth-child(1)::before { left: 0; }
+.reveal section.roche-light .tl-pt:nth-child(2) { left: 20%; }
+.reveal section.roche-light .tl-pt:nth-child(3) { left: 40%; }
+.reveal section.roche-light .tl-pt:nth-child(4) { left: 60%; }
+.reveal section.roche-light .tl-pt:nth-child(5) { left: 80%; }
+.reveal section.roche-light .tl-pt:nth-child(6) { left: 100%; transform: translateX(-100%); text-align: right; }
+.reveal section.roche-light .tl-pt:nth-child(6)::before { left: 100%; }
+.reveal section.roche-light .tl-pt.planned::before { background: var(--nhs-white); border-color: var(--nhs-orange); }
+.reveal section.roche-light .tl-pt.planned .tl-date { color: #A35F00; }
+
+/* Timeline points with a picture: [..]{.tl-pt img="images/photo.jpg"} (see timeline-popup.html) */
+.reveal section.roche-light .tl-pt[data-img] { cursor: pointer; }
+.reveal section.roche-light .tl-pt[data-img]::before { box-shadow: 0 0 0 4px var(--tint-blue), 0 0 0 5px var(--nhs-blue); }
+.reveal section.roche-light .tl-pt[data-img]:hover .tl-date { text-decoration: underline; }
+.tl-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(33, 43, 50, 0.82);
+  cursor: pointer;
+  /* fade in and out; hidden from clicks while closed */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.tl-popup.open { opacity: 1; visibility: visible; transition: opacity 0.4s ease; }
+.tl-popup figure { transform: scale(0.96); transition: transform 0.4s ease; }
+.tl-popup.open figure { transform: scale(1); }
+.tl-popup figure { margin: 0; max-width: 90vw; text-align: center; }
+.tl-popup-images { display: flex; align-items: center; justify-content: center; gap: 18px; max-width: 90vw; }
+.tl-popup img {
+  min-width: 0;
+  max-width: 100%;
+  max-height: 78vh;
+  background: #FFFFFF;
+  border: 6px solid #FFFFFF;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.tl-popup figcaption {
+  margin-top: 14px;
+  color: #FFFFFF;
+  font: 20px/1.3 Frutiger, Arial, Helvetica, sans-serif;
+}
+
+/* ================================================================
+   13. EMBEDDED INTERACTIVE PAGE (pathway_journey.html)
+   ================================================================ */
+.reveal section.roche-light iframe.journey-frame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 590px;
+  max-height: none;
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--bg-alt);
+}
+
+/* ================================================================
+   14. MAP SLIDES
+   Slides marked {.map-slide} hold one map pinned to a fixed position,
+   so consecutive maps drawn on the same frame cross-fade as an overlay
+   whatever the length of the slide title.
+   ================================================================ */
+.reveal section.roche-light section.map-slide { height: 720px; }
+.reveal section.roche-light section.map-slide img {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 500px;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+.reveal section.roche-light section.map-slide .source { position: absolute; top: 622px; left: 0; right: 0; margin: 0; }
+
+/* ================================================================
+   15. LASER POINTER (laser-pointer.html; press L)
+   ================================================================ */
+.laser-dot {
+  position: fixed;
+  z-index: 300;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #FF1A1A;
+  box-shadow: 0 0 6px 3px rgba(255, 26, 26, 0.55), 0 0 18px 8px rgba(255, 26, 26, 0.25);
+  pointer-events: none;
+}
+.laser-dot[hidden] { display: none; }
+body.laser-on, body.laser-on * { cursor: none !important; }
+
+/* Tighter lists for text-heavy columns */
+.reveal section.roche-light .tight li { margin-bottom: 0.12em; }
+.reveal section.roche-light .tight p { margin: 0.5em 0 0.2em; }
+.reveal section.roche-light .tight ul, .reveal section.roche-light .tight ol { margin-bottom: 0.3em; }
+
+/* QR code slide */
+.reveal section.roche-light img.qr { width: 400px; height: 400px; max-height: none; margin: 10px 0 0; border: 1px solid var(--rule); border-radius: 6px; }
+.reveal section.roche-light .qr-url { display: block; margin: 0.4em 0 0.8em; font-size: 1.25em; font-weight: 700; color: var(--nhs-blue); }
+
+/* ================================================================
+   16. CORNER QR CODE (deck-qr.html)
+   Fixed to the screen, not the slide, so it stays put on every slide.
+   Sized relative to the screen height; slide titles keep clear of it.
+   ================================================================ */
+.deck-qr {
+  position: fixed;
+  top: 18px;
+  right: 8px;
+  z-index: 40;
+  height: 16vh;
+  min-height: 84px;
+  width: auto;
+  padding: 4px;
+  background: #FFFFFF;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(33, 43, 50, 0.25);
+}
+.reveal section.roche-light .slides section > h2 { padding-right: 100px; }
+@media print { .deck-qr { display: none; } }
+
+/* ================================================================
+   17. VIGNETTE REPORT CARD (illustrative consumer test report)
+   ================================================================ */
+.reveal section.roche-light .report-card {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.6em 0.9em 0.7em;
+  background: var(--nhs-white);
+  box-shadow: 0 6px 18px rgba(33, 43, 50, 0.15);
+  font-size: 0.75em;
+  margin-top: 0.3em;
+}
+.reveal section.roche-light .report-card p { margin: 0.25em 0; }
+.reveal section.roche-light .report-tag { display: inline-block; font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.reveal section.roche-light .report-value { display: block; font-size: 2.2em; font-weight: 700; color: var(--text); line-height: 1.1; }
+.reveal section.roche-light .report-band { display: inline-block; font-weight: 700; padding: 0.2em 0.6em; border-radius: 4px; margin: 0.2em 0 0.5em; }
+.reveal section.roche-light .report-band.high { background: var(--tint-red); color: var(--nhs-dark-red); border: 1px solid var(--nhs-dark-red); }
+.reveal section.roche-light .report-scale { display: flex; gap: 3px; font-size: 0.7em; text-align: center; }
+.reveal section.roche-light .report-scale p { display: contents; }
+.reveal section.roche-light .report-scale span { flex: 1; padding: 0.3em 0.2em; border-radius: 3px; color: var(--text); }
+.reveal section.roche-light .report-scale .lo { background: var(--tint-green); }
+.reveal section.roche-light .report-scale .mid { background: #FFE9B8; }
+.reveal section.roche-light .report-scale .hi { background: var(--tint-red); font-weight: 700; }
+.reveal section.roche-light .report-foot { display: block; margin-top: 0.6em; font-size: 0.75em; color: var(--text-muted); }
+.reveal section.roche-light .report-value.small-value { font-size: 1.5em; }
+.reveal section.roche-light .qr-clear { padding-right: 110px; } /* keeps text clear of the corner QR code */

@@ -1,0 +1,22 @@
+<!-- The yellow dot: one element for the whole deck. Each slide says where it is with
+     data-dot="left,top,size" (slide pixels). No attribute: it waits small at the foot. "none": hidden.
+     data-dot-frag="k|left,top,size" (or "k|none") takes over once fragment k is shown. -->
+<script>
+(function () {
+  function setup() {
+    var slides = document.querySelector('.reveal .slides');
+    var dot = document.createElement('div'); dot.className = 'thedot'; dot.setAttribute('aria-hidden', 'true'); slides.appendChild(dot);
+    var PARK = '0,682,14';
+    function place() {
+      var s = Reveal.getCurrentSlide(); if (!s) return;
+      var spec = s.getAttribute('data-dot') || (s.id === 'title-slide' ? 'none' : PARK), f = s.getAttribute('data-dot-frag');
+      if (f) { var p = f.split('|'), st = Reveal.getState(); if (st.indexf !== undefined && st.indexf >= parseInt(p[0], 10)) spec = p[1]; }
+      if (spec === 'none') { dot.style.opacity = 0; return; }
+      var v = spec.split(',').map(Number);
+      dot.style.opacity = 1; dot.style.left = v[0] + 'px'; dot.style.top = v[1] + 'px'; dot.style.width = dot.style.height = v[2] + 'px';
+    }
+    Reveal.on('slidechanged', place); Reveal.on('fragmentshown', place); Reveal.on('fragmenthidden', place); place();
+  }
+  if (window.Reveal) { if (typeof Reveal.isReady === 'function' && Reveal.isReady()) setup(); else Reveal.on('ready', setup); }
+})();
+</script>
