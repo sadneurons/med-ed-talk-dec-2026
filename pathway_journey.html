@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patient journey: memory assessment and Brain Health Clinic pathways</title>
+<style>
+:root{
+  --nhs-blue:#005eb8; --nhs-dark:#003087; --nhs-bright:#0072ce; --nhs-light:#41b6e6; --nhs-green:#007f3b; --nhs-yellow:#ffb81c;
+  --bg:#f0f4f5; --panel:#ffffff; --card:#ffffff; --ink:#212b32; --muted:#4c6272; --line:#d8dde0;
+  --trad:#425563; --bhc:#005eb8; --accent:var(--bhc); --accent-soft:rgba(0,94,184,.10);
+  --head:#005eb8; --on:#fff; --shadow:0 1px 2px rgba(33,43,50,.12),0 6px 18px rgba(33,43,50,.12);
+  --serif:Frutiger,"Frutiger W01",Arial,"Helvetica Neue",sans-serif;
+  --sans:Frutiger,"Frutiger W01",Arial,"Helvetica Neue",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181d; --panel:#16222a; --card:#1b2a34; --ink:#eef2f4; --muted:#a9bac6; --line:#35495a;
+    --trad:#aebfcc; --bhc:#5bb4f0; --accent-soft:rgba(91,180,240,.16); --head:#002b5c; --on:#08121a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10181d; --panel:#16222a; --card:#1b2a34; --ink:#eef2f4; --muted:#a9bac6; --line:#35495a;
+  --trad:#aebfcc; --bhc:#5bb4f0; --accent-soft:rgba(91,180,240,.16); --head:#002b5c; --on:#08121a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.4); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);display:flex;flex-direction:column;overflow:hidden}
+body[data-path="trad"]{--accent:var(--trad);--accent-soft:color-mix(in srgb,var(--trad) 14%,transparent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{padding:12px 20px 10px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font:600 21px/1.2 var(--serif);margin:0 0 2px}
+.sub{margin:0;color:var(--muted);font-size:13px;max-width:70ch}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 12px;text-align:left;line-height:1.25;min-height:44px}
+.tab small{display:block;color:var(--muted);font-size:11.5px}
+.tab[aria-selected="true"]{border-color:var(--tabc);box-shadow:inset 0 -3px 0 var(--tabc)}
+.tab[data-key="trad"]{--tabc:var(--trad)}
+.tab[data-key^="p"]{--tabc:var(--bhc)}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 12px;min-height:36px;color:var(--muted)}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:6px 0 0;font-size:12px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:50%;display:inline-block}
+.sw.v{background:var(--accent)}
+.sw.p{border:1.5px dashed var(--accent)}
+.sw.n{width:16px;height:0;border-top:2px dashed var(--accent);border-radius:0}
+
+.map{flex:1 1 auto;min-height:300px;overflow:auto;position:relative;background:
+  radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px}
+.canvas{position:relative}
+svg.edges{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.e{fill:none;stroke:var(--line);stroke-width:1.6}
+.e.taken{stroke:var(--accent);stroke-width:3}
+.e.avail{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.e.alt{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 5;opacity:.7}
+.mk{fill:var(--line)} .mk.t,.mk.a{fill:var(--accent)}
+
+.daybox{position:absolute;border:1.5px dashed var(--accent);background:var(--accent-soft);border-radius:16px;pointer-events:none}
+.daybox span{position:absolute;left:14px;top:-10px;background:var(--bg);padding:0 8px;font-size:12px;font-weight:600;color:var(--accent)}
+
+.nd{position:absolute;width:150px;height:74px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:7px 10px 6px;opacity:.78;transition:opacity .2s,border-color .2s,box-shadow .2s}
+.nd:hover{opacity:1;border-color:var(--muted)}
+.nd .nst{display:block;font-size:11px;color:var(--muted);line-height:1.2;margin-bottom:2px}
+.nd .nt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:12.8px;line-height:1.25;padding-right:14px}
+.nd .ne{position:absolute;right:8px;bottom:8px;width:11px;height:11px;border-radius:50%}
+.nd .ne.v{background:var(--accent)}
+.nd .ne.p{border:1.5px dashed var(--accent)}
+.nd.end{border-radius:20px 8px 8px 20px;border-left-width:5px}
+.nd.vis{opacity:1;border-color:var(--accent)}
+.nd.cur{border-width:2px;box-shadow:0 0 0 4px var(--accent-soft),var(--shadow)}
+.nd.avail{opacity:1;border-style:dashed;border-color:var(--accent);animation:ring 1.7s ease-out infinite}
+.nd.alt{opacity:.9;border-style:dashed;border-color:var(--accent)}
+.nd.sel{outline:2px solid var(--ink);outline-offset:2px}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--accent-soft)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.pill{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;line-height:1;padding:5px 9px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);white-space:nowrap;z-index:2}
+.pill:disabled{cursor:default}
+.pill.avail{border-color:var(--accent);color:var(--ink);font-weight:600;animation:ring 1.7s ease-out infinite}
+.pill.alt{border-style:dashed;border-color:var(--accent);color:var(--ink)}
+.pill.taken{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.pill:not(:disabled):hover{border-color:var(--accent);color:var(--ink)}
+.pill.taken:hover{color:var(--on)}
+
+.token{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;z-index:5;pointer-events:none;box-shadow:var(--shadow);transition:left .55s cubic-bezier(.3,.7,.2,1),top .55s cubic-bezier(.3,.7,.2,1)}
+.token svg{width:16px;height:16px}
+
+.dock{flex:0 0 auto;max-height:34vh;overflow:auto;background:var(--panel);border-top:1px solid var(--line)}
+.tally{position:sticky;top:0;z-index:3;background:var(--panel);display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding:6px 20px;border-bottom:1px solid var(--line)}
+.t{display:flex;flex-direction:column;line-height:1.2}
+.t b{font:600 20px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.t span{font-size:11.5px;color:var(--muted)}
+.t.wide{flex:1 1 260px}
+.t.wide b{font:500 14px/1.3 var(--sans)}
+.detail{padding:10px 20px 10px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 28px}
+.detail h2{font:600 19px/1.25 var(--serif);margin:0}
+.dmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.badge.visit{border-color:var(--accent);color:var(--accent);font-weight:600}
+.badge.phone{border-style:dashed;border-color:var(--accent)}
+.where{margin:0 0 6px;color:var(--muted);font-size:13px}
+.what{margin:0 0 8px}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.items li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.items li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.est{margin:6px 0 0;padding:8px 10px;background:var(--card);border-radius:6px;font-size:13px;border-left:3px solid var(--accent)}
+.est span{display:block;color:var(--muted);font-size:11.5px;margin-bottom:1px}
+.go{background:var(--accent);color:var(--on);border:0;border-radius:8px;padding:8px 16px;font-weight:600;min-height:40px;margin-top:6px}
+.go:hover{filter:brightness(1.07)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 8px}
+.num{background:var(--card);border-radius:8px;padding:8px 10px}
+.num b{display:block;font:600 24px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.num span{font-size:12px;color:var(--muted)}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.route span{background:var(--accent-soft);border-radius:999px;padding:2px 10px;font-size:12.5px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+tr.me td{background:var(--accent-soft)}
+td.n{font-variant-numeric:tabular-nums}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btnrow .ghost{color:var(--ink)}
+details.src{padding:0 20px;background:var(--panel);border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+details.src summary{cursor:pointer;padding:5px 0;min-height:28px}
+details.src p{margin:0 0 8px;max-width:110ch}
+@media (prefers-reduced-motion:reduce){.nd.avail,.pill.avail{animation:none}.token{transition:none}}
+@media (max-width:760px){
+  header{padding:10px 14px 8px}
+  .tally,details.src{padding-left:14px;padding-right:14px}
+  .detail{grid-template-columns:1fr;padding:10px 14px 14px}
+  .dock{max-height:40vh}
+}
+
+/* NHS identity overrides */
+:focus-visible{outline:4px solid var(--nhs-yellow);outline-offset:0;box-shadow:0 4px 0 0 #212b32}
+header{background:var(--head);border-bottom:0;color:#fff}
+header h1{font-weight:700;font-size:22px;color:#fff;letter-spacing:0}
+header .sub{color:rgba(255,255,255,.92)}
+.legend{color:rgba(255,255,255,.92)}
+.legend .sw.v{background:#fff}
+.legend .sw.p{border-color:#fff}
+.legend .sw.n{border-top-color:#fff}
+.tab{background:transparent;border:1px solid rgba(255,255,255,.65);color:#fff;border-radius:4px}
+.tab small{color:rgba(255,255,255,.88)}
+.tab:hover{background:rgba(255,255,255,.14)}
+.tab[aria-selected="true"]{background:#fff;color:var(--nhs-dark);border-color:#fff;box-shadow:inset 0 -4px 0 var(--nhs-yellow)}
+.tab[aria-selected="true"] small{color:#425563}
+header .ghost{border-color:rgba(255,255,255,.65);color:#fff;border-radius:4px}
+header .ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.map{background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px,var(--bg)}
+.nd{border-radius:4px}
+.nd.end{border-radius:4px;border-left-width:6px}
+.nd .nt{font-weight:700}
+.daybox{border-radius:8px}
+.daybox span{background:var(--bg);color:var(--accent);font-weight:700}
+.e.taken{stroke-width:3.5}
+.go{background:var(--nhs-green);color:#fff;border-radius:4px;box-shadow:0 4px 0 #00401e;margin-bottom:6px}
+.go:hover{filter:none;background:#00662f}
+:root[data-theme="dark"] .go{background:#2ea36b;color:#06130c;box-shadow:0 4px 0 #14573a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{background:#2ea36b;color:#06130c;box-shadow:0 4px 0 #14573a}}
+.est{border-radius:0 4px 4px 0;border-left-width:4px}
+.badge.visit{font-weight:700}
+.detail h2,.t b,.num b{font-family:var(--sans);font-weight:700}
+.token{background:var(--nhs-dark);color:#fff}
+:root[data-theme="dark"] .token{background:#fff;color:var(--nhs-dark)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .token{background:#fff;color:var(--nhs-dark)}}
+.pill{border-radius:999px}
+.dock{border-top:4px solid var(--accent)}
+details.src summary{color:var(--accent);text-decoration:underline}
+
+/* Embed mode (iframe in a slide deck, or ?embed=1): a fixed 16:9-friendly layout with no page scrolling.
+   The map sits on the left and the detail panel on the right; layout spacing is tightened in the script. */
+.embed body{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr)}
+.embed header{grid-column:1 / -1;padding:6px 14px;gap:4px 16px;align-items:center;flex-wrap:nowrap}
+.embed .legend span:last-child{display:none}
+.embed header h1{display:none} /* the host slide supplies the title */
+.embed header .sub{display:none}
+.embed .legend{padding-top:0;font-size:12px;flex-wrap:nowrap;white-space:nowrap}
+.embed .tab{min-height:34px;padding:3px 12px;font-size:14px}
+.embed .tab small{display:none}
+.embed header .ghost{min-height:34px;padding:3px 12px}
+.embed .map{min-height:0;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden}
+.embed .canvas{flex:0 0 auto}
+.embed .dock{max-height:none;min-height:0;border-top:0;border-left:4px solid var(--accent);display:flex;flex-direction:column}
+.embed .tally{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 8px;padding:8px 14px}
+.embed .t b{font-size:22px}
+.embed .t span{font-size:11px;line-height:1.15}
+.embed .t.wide{grid-column:1 / -1}
+.embed .t.wide b{font-size:13.5px}
+.embed #detail{flex:1 1 auto;min-height:0;overflow:auto}
+.embed .detail{grid-template-columns:1fr;padding:10px 14px;gap:8px}
+.embed .detail h2{font-size:18px}
+.embed .what{font-size:13.5px;line-height:1.4;margin-bottom:6px}
+.embed .items li{padding:3px 0;font-size:12.5px}
+.embed .grid{gap:6px}
+.embed .num b{font-size:20px}
+.embed details.src{display:none}
+</style>
+</head>
+<body data-path="p">
+<header>
+  <div>
+    <h1>Patient journey: memory assessment and Brain Health Clinic pathways</h1>
+    <p class="sub">The whole pathway is drawn left to right. Click a highlighted stage or branch label to move the patient along; click any stage to read its detail.</p>
+    <div class="legend" aria-hidden="true">
+  <span><i class="sw v"></i>In-person attendance</span>
+  <span><i class="sw p"></i>Telephone contact</span>
+  <span><i class="sw n"></i>Available next step</span>
+  <span>Stages without a marker involve no patient contact</span>
+</div>
+  </div>
+  <div class="tools">
+    <div class="tabs" role="tablist" id="tabs" aria-label="Pathway"></div>
+    <button class="ghost" id="restart" type="button">Restart</button>
+  </div>
+</header>
+<main class="map" id="map" tabindex="-1"><div class="canvas" id="canvas"></div></main>
+<section class="dock" id="dock" aria-live="polite">
+  <div class="tally" id="tally"></div>
+  <div id="detail"></div>
+  <details class="src">
+  <summary>Sources and assumptions</summary>
+  <p>Traditional MATS: the usual UK memory assessment pathway (referral, triage, nurse assessment, MDT meeting, imaging requested for about half of patients of which about half are CT, then a consultant or nurse follow-up); outcome ranges from the UK AD CWA CSF Pathway Understanding Report (June 2025, four NHS sites). BHC Phases 0, 1 and 2: the project pathway flow charts (pathway_evolution). Waiting times are deliberately omitted in this version. In the BHC phases, a dementia-stage assessment is drawn as referral back to MATS. Counts show the contacts drawn in the journey that was walked and will differ from first-year totals reported in the source.</p>
+</details>
+</section>
+
+<script>
+(function(){
+"use strict";
+
+var ST={ref:"Referral and triage",book:"Booking and preparation",assess:"Assessment",invest:"Investigations",disc:"Disclosure",out:"Outcome"};
+var GP_BHC="The patient attends the GP with a cognitive complaint. The GP orders screening bloods (ICE to HIVE) and refers through the Gateway Duty Desk.";
+var KN0="Cognitive complaint recorded; screening bloods requested";
+var CLIN=[["Medical history, medication review and semistructured clinical interview","20 min"],["Educational component","10 min"],["Focused neurological examination (PD, frontal)","10 min"],["RBANS cognitive assessment","30 min"],["Test of Premorbid Functioning","5 min"]];
+var TRI01=[["MMSE >22",""],["MoCA >24",""],["6CIT <13",""],["GPCOG >4",""],["ACE-III >85",""],["MCI recorded in GP note",""]];
+var HCV="Part of the same Brain Health Clinic visit, carried out by the clinic's MFT staff: hearing and cardiovascular risk are assessed as modifiable contributors to cognitive decline.";
+var ADV="Eligibility and scope of the Brain Health Advisor role are";
+
+var N={
+/* Traditional MATS */
+t_gp:{st:"ref",title:"GP consultation",where:"GP practice",what:"The patient presents with a cognitive complaint. The GP takes a history, may apply a brief screen (GPCOG, MMSE or 6CIT), orders screening bloods and refers to the memory assessment service.",enc:{t:"visit",d:"gp"},known:KN0,next:"t_tri"},
+t_tri:{st:"ref",title:"Referral received and triaged",where:"Memory assessment service (MATS)",what:"The service triages the referral and offers an assessment appointment.",known:KN0,next:"t_new"},
+t_new:{st:"assess",title:"Nurse assessment",where:"Memory assessment service",what:"A memory nurse takes the history and carries out bedside cognitive testing.",enc:{t:"visit",d:"new"},known:"Clinical history and bedside cognitive testing by a nurse",next:"t_mdt"},
+t_mdt:{st:"assess",title:"MDT meeting",where:"Memory assessment service",what:"The nurse presents the case to the multidisciplinary team, which decides whether to request brain imaging. Imaging is requested for about half of patients.",known:"Clinical history and bedside cognitive testing by a nurse",
+  choices:[{label:"Imaging requested (about half of patients)",s:"Imaging (about 50%)",note:"About half of scans are CT",known:"Clinical history and bedside cognition; scan requested",to:"t_img"},{label:"No imaging requested (about half of patients)",s:"No imaging (about 50%)",note:"Straight to follow-up",known:"Clinical history and bedside cognition only; no imaging",to:"t_fu"}]},
+t_img:{st:"invest",title:"Brain imaging",where:"Imaging department (separate appointment)",what:"About half of the scans requested are CT and the rest MRI. The report returns to the team.",enc:{t:"visit",d:"img"},known:"Clinical history, bedside cognition and a scan report",next:"t_fu"},
+t_fu:{st:"disc",title:"Follow-up appointment",where:"Memory assessment service",what:"A consultant or a nurse discloses the diagnosis and discusses management.",enc:{t:"visit",d:"fu"},known:"Clinical syndrome (MCI or dementia); underlying disease not molecularly confirmed",
+  choices:[{label:"Dementia syndrome",s:"Dementia",note:"Symptomatic treatment",to:"t_dem"},{label:"MCI syndrome",s:"MCI",note:"Discharge or continued review",to:"t_mci"}]},
+t_dem:{st:"out",title:"Outcome: dementia syndrome",end:true,outcome:"Symptomatic medication (cholinesterase inhibitor or memantine) and discharge to primary care. Secondary-care follow-up varies by locality."},
+t_mci:{st:"out",title:"Outcome: MCI syndrome",end:true,outcome:"Discharge to the GP or continued review. The proportion discharged after the first year ranged from 30% to 100% across the four mapped sites."},
+
+/* shared BHC exits */
+x_std:{st:"out",title:"Standard MATS assessment",end:true,outcome:"The referral does not meet the BHC criteria and continues on the standard MATS pathway.",link:"trad",known:"Referred to standard assessment"},
+x_back:{st:"out",title:"Referred back to MATS",end:true,outcome:"Dementia-stage disease is referred back to the memory assessment service.",link:"trad",known:"Dementia stage identified at BHC assessment"},
+
+/* BHC Phase 0 */
+p0_gp:{st:"ref",title:"GP consultation",where:"GP practice",what:GP_BHC,enc:{t:"visit",d:"gp"},known:KN0,next:"p0_tri"},
+p0_tri:{st:"ref",title:"Triage (PARIS)",where:"GMMH",what:"The referral is triaged against cognitive screening thresholds or an MCI label in the GP note.",items:TRI01,known:KN0,
+  choices:[{label:"Meets criteria",s:"Meets",note:"Booked into the BHC",to:"p0_book"},{label:"Does not meet criteria",s:"Not met",note:"Standard MATS assessment",to:"x_std"}]},
+p0_book:{st:"book",title:"Booking and preparation",where:"GMMH administration",what:"Admin enters the referral onto HIVE and books a GMMH clinic slot. Appointment correspondence is sent, the local MATS team is informed by email and a pre-assessment booklet is sent.",known:KN0,next:"p0_clinic"},
+p0_clinic:{st:"assess",title:"BHC assessment",where:"GMMH Brain Health Clinic",what:"One consultant-led appointment.",items:CLIN.concat([["MRI ordered; further investigations discussed","15 min"],["Documentation (clinician)","20 min"]]),enc:{t:"visit",d:"clinic"},known:"Detailed history, examination and RBANS profile; MRI requested",next:"p0_mri"},
+p0_mri:{st:"invest",title:"MRI brain (dementia protocol)",where:"Local hospital (booked on ICE)",what:"Results are reported on SECTRA.",enc:{t:"visit",d:"mri"},known:"Syndromic formulation with structural MRI",next:"p0_stage"},
+p0_stage:{st:"assess",title:"Diagnosis and staging",where:"GMMH Brain Health Clinic",what:"Results are reviewed and the disease stage is determined.",known:"Syndromic formulation with structural MRI",
+  choices:[{label:"Prodromal (MCI), further investigation indicated",s:"Prodromal",note:"FDG PET per NICE guidance",to:"p0_pet"},{label:"Definitive MCI, no further investigation",s:"Definitive MCI",note:"Proceed to disclosure",to:"p0_disc"},{label:"Dementia stage",s:"Dementia",note:"Referred back to MATS",to:"x_back"}]},
+p0_pet:{st:"invest",title:"FDG PET (per NICE guidance)",where:"PET imaging service",what:"Further investigation for prodromal or MCI-stage presentations.",enc:{t:"visit",d:"pet"},known:"Syndromic formulation with MRI and FDG PET pattern",next:"p0_disc"},
+p0_disc:{st:"disc",title:"Results review and disclosure",where:"GMMH Brain Health Clinic",what:"Results are reviewed with the patient and the diagnosis is disclosed.",enc:{t:"visit",d:"disc"},known:"Diagnosis disclosed",next:"p0_out"},
+p0_out:{st:"out",title:"Outcome",end:true,outcome:"BHC report letter addressed to the patient. Discharge to the GP, research recruitment, and an annual review for patients with MCI."},
+
+/* BHC Phase 1 */
+p1_gp:{st:"ref",title:"GP consultation",where:"GP practice",what:GP_BHC,enc:{t:"visit",d:"gp"},known:KN0,next:"p1_tri"},
+p1_tri:{st:"ref",title:"Triage (PARIS)",where:"GMMH",what:"The referral is triaged against cognitive screening thresholds or an MCI label in the GP note.",items:TRI01,known:KN0,
+  choices:[{label:"Meets criteria",s:"Meets",note:"Booked into the BHC",to:"p1_book"},{label:"Does not meet criteria",s:"Not met",note:"Standard MATS assessment",to:"x_std"}]},
+p1_book:{st:"book",title:"Booking and MRI arrangement",where:"GMMH administration",what:"Admin enters the referral onto HIVE and books a single Brain Health Clinic visit, which covers the clinical and cognitive assessment and the hearing and cardiovascular risk assessment. MRI is booked on ICE at a local hospital. Correspondence and a pre-assessment booklet are sent.",known:KN0,next:"p1_mri"},
+p1_mri:{st:"book",title:"MRI brain (dementia protocol)",where:"Local hospital",what:"Results are reported on SECTRA and the local MATS team is informed by email.",enc:{t:"visit",d:"mri"},known:"Structural MRI available before clinic",next:"p1_clinic"},
+p1_clinic:{st:"assess",title:"Clinical and cognitive assessment",where:"Brain Health Clinic",what:"The consultant-led part of the clinic visit.",items:CLIN.concat([["Scan review and results feedback","10 min"],["Discussion of further investigations; LP consent","15 min"],["Documentation (clinician)","20 min"]]),enc:{t:"visit",d:"clinic"},known:"History, examination, RBANS profile and MRI reviewed",next:"p1_hcv"},
+p1_hcv:{st:"assess",title:"Hearing and cardiovascular risk",where:"Brain Health Clinic, same visit",what:HCV,items:[["Hearing assessment",""],["Cardiovascular risk assessment",""],["Blood pressure; treatment started by the clinic team if needed",""]],enc:{t:"visit",d:"clinic"},known:"History, examination, RBANS profile, MRI reviewed, hearing and cardiovascular risk",next:"p1_stage"},
+p1_stage:{st:"assess",title:"Diagnosis and staging",where:"Brain Health Clinic",what:"The disease stage is determined.",known:"History, examination, RBANS profile, MRI reviewed, hearing and cardiovascular risk",
+  choices:[{label:"Prodromal stage",s:"Prodromal",note:"Further investigation considered",to:"p1_lpq"},{label:"Dementia stage",s:"Dementia",note:"Referred back to MATS",to:"x_back"}]},
+p1_lpq:{st:"invest",title:"Does the patient need an LP?",where:"Brain Health Clinic",what:"The need for CSF biomarkers is decided.",known:"History, examination, RBANS profile, MRI reviewed, hearing and cardiovascular risk",
+  choices:[{label:"Yes, LP explained and booked",s:"LP",note:"CSF biomarkers",to:"p1_lp"},{label:"No or unable",s:"No / unable",note:"FDG PET instead",to:"p1_pet"}]},
+p1_lp:{st:"invest",title:"Lumbar puncture",where:"LP service",what:"CSF is collected.",enc:{t:"visit",d:"lp"},known:"CSF collected; result pending",next:"p1_lab"},
+p1_lab:{st:"invest",title:"Samples to the MFT laboratory",where:"MFT laboratories (HIVE)",what:"The assay is run twice monthly.",known:"CSF collected; result pending",next:"p1_dlp"},
+p1_pet:{st:"invest",title:"FDG PET",where:"PET imaging service",what:"Metabolic imaging in place of LP.",enc:{t:"visit",d:"pet"},known:"FDG PET pattern available",next:"p1_dpet"},
+p1_dlp:{st:"disc",title:"Follow-up (45 min): LP result",where:"Brain Health Clinic",what:"LP results disclosure, medication review and research recruitment.",enc:{t:"visit",d:"disc"},known:"CSF result available",
+  choices:[{label:"Unequivocal result",s:"Unequivocal",note:"",known:"CSF biomarker status established",to:"p1_out"},{label:"Equivocal result",s:"Equivocal",note:"",known:"CSF result equivocal",to:"p1_out"}]},
+p1_dpet:{st:"disc",title:"Follow-up (45 min): PET result",where:"Brain Health Clinic",what:"Results disclosure, medication review and research recruitment.",enc:{t:"visit",d:"disc"},known:"Diagnosis disclosed with FDG PET",next:"p1_out"},
+p1_out:{st:"out",title:"Outcome",end:true,outcome:"Discharge to the GP, research recruitment and Brain Health Advisor follow-up (ongoing support, signposting, care coordination), with a one-year review. "+ADV+" under examination."},
+
+/* BHC Phase 2 */
+p2_gp:{st:"ref",title:"GP consultation",where:"GP practice",what:GP_BHC.replace("through the Gateway Duty Desk","to the GMMH MATS clinic"),enc:{t:"visit",d:"gp"},known:KN0,next:"p2_tri"},
+p2_tri:{st:"ref",title:"Referral received and triaged",where:"GMMH MATS clinic",what:"The referral is triaged against cognitive screening thresholds.",items:[["6CIT <12",""],["MMSE >22",""],["ACE-III >85",""]],known:KN0,
+  choices:[{label:"Meets criteria",s:"Meets",note:"Booked into the BHC",to:"p2_book"},{label:"Does not meet criteria",s:"Not met",note:"Standard MATS assessment",to:"x_std"}]},
+p2_book:{st:"book",title:"Booking and preparation",where:"GMMH administration",what:"Admin enters the referral onto HIVE and books a single Brain Health Clinic visit, which covers the MRI, the clinical and cognitive assessment and the hearing and cardiovascular risk assessment. MRI is booked into the CRF scanner for the day of the appointment. Correspondence is sent with a pre-assessment booklet or e-booklet.",known:KN0,next:"p2_mri"},
+p2_mri:{st:"assess",title:"Clinic day: MRI",where:"CRF scanner",what:"MR brain dementia protocol, acquired on the day of the appointment.",items:[["T1",""],["Coronal T2 FLAIR",""],["Diffusion MRI",""],["Susceptibility-weighted imaging",""],["Research: task fMRI and ASL",""]],enc:{t:"visit",d:"clinic"},known:"Structural MRI available for same-day review",next:"p2_clinic"},
+p2_clinic:{st:"assess",title:"Clinical and cognitive assessment",where:"Brain Health Clinic",what:"The consultant-led part of the clinic visit.",items:CLIN.concat([["Scan review and results feedback","10 min"],["Discussion of further investigations; LP consent","15 min"],["Documentation (clinician)","20 min"]]),enc:{t:"visit",d:"clinic"},known:"History, examination, RBANS profile and MRI reviewed",next:"p2_hcv"},
+p2_hcv:{st:"assess",title:"Hearing and cardiovascular risk",where:"Brain Health Clinic, same visit",what:HCV,items:[["Hearing assessment",""],["Cardiovascular risk assessment",""],["Blood pressure; treatment started by the clinic team if needed",""],["Cardiac pulse wave velocity",""]],enc:{t:"visit",d:"clinic"},known:"History, examination, RBANS profile, MRI reviewed, hearing and cardiovascular risk",next:"p2_stage"},
+p2_stage:{st:"assess",title:"Diagnosis and staging",where:"Brain Health Clinic",what:"The disease stage is determined.",known:"History, examination, RBANS profile, MRI reviewed, hearing and cardiovascular risk",
+  choices:[{label:"Prodromal stage",s:"Prodromal",note:"Plasma biomarker drawn",to:"p2_bio"},{label:"Dementia stage",s:"Dementia",note:"Referred back to MATS",to:"x_back"}]},
+p2_bio:{st:"invest",title:"Plasma pTau217 drawn",where:"Brain Health Clinic, same day",what:"The blood sample is taken during the clinic visit.",enc:{t:"visit",d:"clinic"},known:"Plasma sample taken; result pending",next:"p2_res"},
+p2_res:{st:"invest",title:"pTau217 result",where:"MFT laboratories (HIVE)",what:"Samples go to the MFT laboratories and the assay is run twice monthly. The patient has left the clinic and awaits the result.",known:"Plasma sample taken; result pending",
+  choices:[{label:"Determinate: elevated",s:"Elevated",note:"",known:"Plasma pTau217 elevated",to:"p2_disc"},{label:"Determinate: not elevated",s:"Not elevated",note:"",known:"Plasma pTau217 not elevated",to:"p2_disc"},{label:"Indeterminate",s:"Indeterminate",note:"Confirmatory LP",known:"Plasma pTau217 indeterminate; confirmatory LP required",to:"p2_lpb"}]},
+p2_lpb:{st:"invest",title:"LP explained and booked",where:"Brain Health Clinic",what:"Lumbar puncture is arranged after an indeterminate plasma result. Consent was discussed during the clinic assessment.",known:"Plasma pTau217 indeterminate; confirmatory LP required",next:"p2_lp"},
+p2_lp:{st:"invest",title:"Lumbar puncture",where:"LP service",what:"CSF is collected.",enc:{t:"visit",d:"lp"},known:"CSF collected; result pending",next:"p2_lab"},
+p2_lab:{st:"invest",title:"Samples to the MFT laboratory",where:"MFT laboratories (HIVE)",what:"The assay is run twice monthly.",known:"CSF collected; result pending",next:"p2_dlp"},
+p2_disc:{st:"disc",title:"Follow-up (45 min): results disclosure",where:"Brain Health Clinic",what:"Results disclosure, medication review and research recruitment.",enc:{t:"visit",d:"disc"},next:"p2_out"},
+p2_dlp:{st:"disc",title:"Follow-up (45 min): LP result",where:"Brain Health Clinic",what:"LP results disclosure, medication review and research recruitment.",enc:{t:"visit",d:"disc"},known:"CSF result available",
+  choices:[{label:"Unequivocal result",s:"Unequivocal",note:"",known:"CSF biomarker status established",to:"p2_out"},{label:"Equivocal result",s:"Equivocal",note:"",known:"CSF result equivocal",to:"p2_out"}]},
+p2_out:{st:"out",title:"Outcome",end:true,outcome:"BHC report letter addressed to the patient. Discharge to the GP, research recruitment, Brain Health Advisor follow-up (ongoing support, signposting, care coordination) and a one-year review. "+ADV+" being defined."}
+};
+
+/* layout: [column, row] */
+var PW={
+  trad:{label:"Traditional MATS",sub:"Typical memory assessment service",start:"t_gp",pos:{
+    t_gp:[0,1],t_tri:[1,1],t_new:[2,1],t_mdt:[3,1],t_img:[4,0],t_fu:[5,1],t_dem:[6,0.5],t_mci:[6,1.5]},days:[]},
+  p0:{label:"BHC Phase 0",sub:"Jan 2022 to Apr 2023",start:"p0_gp",pos:{
+    p0_gp:[0,1],p0_tri:[1,1],x_std:[2,2.4],p0_book:[2,1],p0_clinic:[3,1],p0_mri:[4,1],p0_stage:[5,1],p0_pet:[6,0],x_back:[6,2.4],p0_disc:[7,1],p0_out:[8,1]},days:[]},
+  p1:{label:"BHC Phase 1",sub:"Pilot pathway",start:"p1_gp",pos:{
+    p1_gp:[0,1.5],p1_tri:[1,1.5],x_std:[2,3.4],p1_book:[2,1.5],p1_mri:[3,1.5],p1_clinic:[4,1.5],p1_hcv:[5,1.5],p1_stage:[6,1.5],x_back:[7,3.4],p1_lpq:[7,1.5],
+    p1_lp:[8,.5],p1_lab:[9,.5],p1_dlp:[10,.5],p1_pet:[8,2.5],p1_dpet:[9,2.5],p1_out:[11,1.5]},
+    days:[{label:"Clinic day: one Brain Health Clinic visit",ids:["p1_clinic","p1_hcv","p1_stage","p1_lpq"]}]},
+  p2:{label:"BHC Phase 2",sub:"One-stop shop",start:"p2_gp",pos:{
+    p2_gp:[0,1],p2_tri:[1,1],x_std:[2,2.5],p2_book:[2,1],p2_mri:[3,1],p2_clinic:[4,1],p2_hcv:[5,1],p2_stage:[6,1],x_back:[7,2.5],p2_bio:[7,1],p2_res:[8,1],
+    p2_disc:[9,0],p2_lpb:[9,2],p2_lp:[10,2],p2_lab:[11,2],p2_dlp:[12,2],p2_out:[13,1]},
+    days:[{label:"Clinic day: one attendance",ids:["p2_mri","p2_clinic","p2_hcv","p2_stage","p2_bio"]}]}
+};
+var KEYS=["trad","p0","p1","p2"];
+
+var M=28,T=62,CW=250,RH=104,NW=150,NH=74,PAD=60;
+function compact(){M=20;T=40;CW=205;RH=92;PAD=20} /* tighter spacing for the embedded layout */
+var cur="p2",path=[],sel=null,done={},els={},edges=[],token=null;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var NS="http://www.w3.org/2000/svg";
+
+function P(id){var p=PW[cur].pos[id];return {x:M+p[0]*CW,y:T+p[1]*RH}}
+
+function build(){
+  var pw=PW[cur],cv=$("canvas"),maxC=0,maxR=0;
+  Object.keys(pw.pos).forEach(function(id){maxC=Math.max(maxC,pw.pos[id][0]);maxR=Math.max(maxR,pw.pos[id][1])});
+  var W=M*2+maxC*CW+NW, H=T+maxR*RH+NH+PAD;
+  cv.style.width=W+"px"; cv.style.height=H+"px"; cv.innerHTML="";
+  els={}; edges=[];
+  /* day boxes */
+  pw.days.forEach(function(d){
+    var x0=1e9,y0=1e9,x1=0,y1=0;
+    d.ids.forEach(function(id){var p=P(id);x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x+NW);y1=Math.max(y1,p.y+NH)});
+    var b=document.createElement("div");b.className="daybox";
+    b.style.cssText="left:"+(x0-14)+"px;top:"+(y0-18)+"px;width:"+(x1-x0+28)+"px;height:"+(y1-y0+36)+"px";
+    b.innerHTML="<span>"+esc(d.label)+"</span>";cv.appendChild(b);
+  });
+  /* svg */
+  var svg=document.createElementNS(NS,"svg");svg.setAttribute("class","edges");svg.setAttribute("width",W);svg.setAttribute("height",H);
+  svg.innerHTML='<defs>'+["","t","a"].map(function(c){return '<marker id="mk'+c+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk '+c+'" d="M0 0L10 5L0 10z"/></marker>'}).join("")+'</defs>';
+  cv.appendChild(svg);
+  /* edge list with offsets for duplicate pairs */
+  var raw=[],cnt={};
+  Object.keys(pw.pos).forEach(function(id){
+    var n=N[id];
+    if(n.next) raw.push({src:id,tgt:n.next,j:null});
+    if(n.choices) n.choices.forEach(function(c,j){raw.push({src:id,tgt:c.to,j:j})});
+  });
+  raw.forEach(function(e){var k=e.src+"|"+e.tgt;cnt[k]=(cnt[k]||0)+1;e.k=k});
+  var seen={};
+  raw.forEach(function(e){
+    seen[e.k]=(seen[e.k]||0)+1;
+    var off=(seen[e.k]-1-(cnt[e.k]-1)/2)*50;
+    var a=P(e.src),b=P(e.tgt);
+    var x1=a.x+NW,y1=a.y+NH/2,x2=b.x,y2=b.y+NH/2+off,xm=(x1+x2)/2;
+    var path_=document.createElementNS(NS,"path");
+    path_.setAttribute("d","M"+x1+","+y1+" C"+xm+","+y1+" "+xm+","+y2+" "+(x2-2)+","+y2);
+    svg.appendChild(path_);
+    e.el=path_;e.mx=xm;e.my=(y1+y2)/2;
+    edges.push(e);
+  });
+  /* nodes */
+  Object.keys(pw.pos).forEach(function(id){
+    var n=N[id],p=P(id),b=document.createElement("button");
+    b.type="button";b.className="nd"+(n.end?" end":"");b.setAttribute("data-id",id);
+    b.style.left=p.x+"px";b.style.top=p.y+"px";
+    b.innerHTML='<span class="nst">'+ST[n.st]+'</span><span class="nt">'+esc(n.title)+'</span>'+(n.enc?'<i class="ne '+(n.enc.t==="visit"?"v":"p")+'"></i>':"");
+    cv.appendChild(b);els[id]=b;
+  });
+  /* pills */
+  edges.forEach(function(e){
+    if(e.j==null) return;
+    var c=N[e.src].choices[e.j],b=document.createElement("button");
+    b.type="button";b.className="pill";b.textContent=c.s||c.label;b.title=c.label;
+    var off=0;var a=P(e.src);
+    b.style.left=(a.x+NW+34)+"px";
+    var y1=a.y+NH/2,y2=e.my*2-y1;
+    /* place pill on the curve near the source */
+    var t=.5,x1=a.x+NW,x2=P(e.tgt).x,xm=(x1+x2)/2;
+    var X=(1-t)*(1-t)*(1-t)*x1+3*(1-t)*(1-t)*t*xm+3*(1-t)*t*t*xm+t*t*t*x2;
+    var Y=(1-t)*(1-t)*(1-t)*y1+3*(1-t)*(1-t)*t*y1+3*(1-t)*t*t*y2+t*t*t*y2;
+    b.style.left=X+"px";b.style.top=Y+"px";
+    b.setAttribute("data-src",e.src);b.setAttribute("data-j",e.j);
+    cv.appendChild(b);e.pill=b;
+  });
+  /* token */
+  token=document.createElement("div");token.className="token";token.setAttribute("aria-label","Patient");
+  token.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg>';
+  cv.appendChild(token);
+}
+
+function targets(p){
+  var n=N[p.id];
+  if(n.end) return [];
+  if(n.choices) return p.pick==null?n.choices.map(function(c,j){return {to:c.to,j:j}}):[];
+  return [{to:n.next,j:null}];
+}
+
+function stats(){
+  var days={},phone=0,branches=0,known="",labels=[];
+  path.forEach(function(p){
+    var n=N[p.id];
+    if(n.enc){ if(n.enc.t==="visit") days[n.enc.d]=1; else phone++; }
+    if(n.known) known=n.known;
+    if(n.choices&&p.pick!=null){ branches++; var c=n.choices[p.pick]; labels.push(c.label); if(c.known) known=c.known; }
+  });
+  return {att:Object.keys(days).length,ph:phone,steps:path.length,br:branches,known:known||"Nothing established yet",route:labels};
+}
+function knownAt(i){
+  var k="";
+  for(var a=0;a<=i;a++){
+    var n=N[path[a].id]; if(n.known) k=n.known;
+    if(a<i&&n.choices&&path[a].pick!=null&&n.choices[path[a].pick].known) k=n.choices[path[a].pick].known;
+  }
+  return k;
+}
+
+function update(scroll){
+  var last=path.length-1,idx={},avail={},alt={};
+  path.forEach(function(p,i){idx[p.id]=i});
+  targets(path[last]).forEach(function(t){avail[t.to]=1});
+  path.forEach(function(p,i){
+    var n=N[p.id];
+    if(i<last&&n.choices) n.choices.forEach(function(c,j){ if(j!==p.pick&&idx[c.to]==null) alt[c.to]=1; });
+  });
+  var lastNode=N[path[last].id];
+  if(lastNode.end){var s=stats();done[cur]={att:s.att,ph:s.ph,known:s.known};}
+  Object.keys(els).forEach(function(id){
+    var b=els[id],c="nd"+(N[id].end?" end":"");
+    if(idx[id]!=null) c+=" vis";
+    if(path[last].id===id) c+=" cur";
+    if(avail[id]) c+=" avail"; else if(alt[id]) c+=" alt";
+    if(sel===id) c+=" sel";
+    b.className=c;
+  });
+  edges.forEach(function(e){
+    var si=idx[e.src],taken=false,av=false,al=false;
+    if(si!=null){
+      var p=path[si],nx=path[si+1];
+      if(nx&&nx.id===e.tgt&&(e.j==null||p.pick===e.j)) taken=true;
+      else if(si===last&&!N[e.src].end&&p.pick==null) av=true;
+      else if(si<last&&e.j!=null&&p.pick!==e.j) al=true;
+    }
+    e.el.setAttribute("class","e"+(taken?" taken":av?" avail":al?" alt":""));
+    e.el.setAttribute("marker-end","url(#mk"+(taken?"t":(av||al)?"a":"")+")");
+    if(e.pill){
+      e.pill.className="pill"+(taken?" taken":av?" avail":al?" alt":"");
+      e.pill.disabled=!(av||al||taken&&false);
+      e.pill.setAttribute("aria-pressed",taken?"true":"false");
+    }
+  });
+  var cp=P(path[last].id);
+  token.style.left=(cp.x-12)+"px";token.style.top=(cp.y-14)+"px";
+  tally();detail();
+  if(scroll){
+    var m=$("map"),reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    m.scrollTo({left:Math.max(0,cp.x+NW/2-m.clientWidth/2),top:Math.max(0,cp.y+NH/2-m.clientHeight/2),behavior:reduce?"auto":"smooth"});
+  }
+}
+
+function tally(){
+  var s=stats();
+  $("tally").innerHTML=
+   '<div class="t"><b>'+s.att+'</b><span>In-person attendances</span></div>'+
+   '<div class="t"><b>'+s.ph+'</b><span>Telephone contacts</span></div>'+
+   '<div class="t"><b>'+s.steps+'</b><span>Stages passed</span></div>'+
+   '<div class="t"><b>'+s.br+'</b><span>Branches taken</span></div>'+
+   '<div class="t wide"><span>Established so far</span><b>'+esc(s.known)+'</b></div>';
+}
+
+function encBadge(n){
+  if(!n.enc) return '<span class="badge">No patient contact</span>';
+  return n.enc.t==="visit"?'<span class="badge visit">In person</span>':'<span class="badge phone">Telephone</span>';
+}
+
+function compare(){
+  var ks=KEYS.filter(function(k){return done[k]});
+  if(ks.length<2) return '<p class="hint">Complete a second pathway to see a side-by-side comparison here.</p>';
+  var h='<div class="tablewrap"><table><thead><tr><th>Pathway</th><th>In person</th><th>Phone</th><th>Established</th></tr></thead><tbody>';
+  ks.forEach(function(k){var d=done[k];h+='<tr class="'+(k===cur?'me':'')+'"><td>'+esc(PW[k].label)+'</td><td class="n">'+d.att+'</td><td class="n">'+d.ph+'</td><td>'+esc(d.known)+'</td></tr>'});
+  return h+'</tbody></table></div>';
+}
+
+function movable(id){
+  var last=path.length-1;
+  if(targets(path[last]).some(function(t){return t.to===id})) return true;
+  for(var i=last-1;i>=0;i--){var n=N[path[i].id]; if(n.choices&&n.choices.some(function(c,j){return c.to===id&&j!==path[i].pick&&path.every(function(p){return p.id!==id})})) return true;}
+  return false;
+}
+
+function detail(){
+  var id=sel||path[path.length-1].id,n=N[id],i=-1;
+  path.forEach(function(p,k){if(p.id===id) i=k});
+  var h='<div class="detail">';
+  var isCur=path[path.length-1].id===id;
+  h+='<div><div class="dmeta"><span>'+ST[n.st]+'</span>'+(n.end?'':encBadge(n))+(isCur?'<span class="badge visit">Patient is here</span>':'')+'</div>';
+  h+='<h2>'+esc(n.title)+'</h2>';
+  if(n.where) h+='<p class="where">'+esc(n.where)+'</p>';
+  if(n.end) h+='<p class="what">'+esc(n.outcome)+'</p>'; else if(n.what) h+='<p class="what">'+esc(n.what)+'</p>';
+  if(i>=0&&!n.end&&n.known) h+='<div class="est"><span>Established so far</span>'+esc(knownAt(i))+'</div>';
+  if(!isCur&&movable(id)) h+='<button class="go" type="button" data-act="move" data-id="'+id+'">Move the patient here</button>';
+  if(isCur&&!n.end&&!n.choices) h+='<button class="go" type="button" data-act="move" data-id="'+n.next+'">Continue to the next stage</button>';
+  if(isCur&&n.choices&&path[path.length-1].pick==null) h+='<p class="hint">This stage branches. Click one of the highlighted branch labels on the map.</p>';
+  h+='</div><div>';
+  if(n.items) h+='<ul class="items">'+n.items.map(function(it){return '<li><span>'+esc(it[0])+'</span><span>'+esc(it[1])+'</span></li>'}).join("")+'</ul>';
+  if(n.end&&i>=0){
+    var s=stats();
+    h+='<div class="grid"><div class="num"><b>'+s.att+'</b><span>In-person attendances</span></div><div class="num"><b>'+s.ph+'</b><span>Telephone contacts</span></div><div class="num"><b>'+s.steps+'</b><span>Stages passed</span></div></div>';
+    h+='<div class="est"><span>Established by the end of this pathway</span>'+esc(s.known)+'</div>';
+    if(s.route.length) h+='<p class="hint">Route taken</p><div class="route">'+s.route.map(function(r){return '<span>'+esc(r)+'</span>'}).join("")+'</div>';
+    h+=compare();
+    h+='<div class="btnrow"><button class="ghost" data-act="restart" type="button">Restart this pathway</button>';
+    if(n.link) h+='<button class="ghost" data-act="goto" data-key="'+n.link+'" type="button">Walk the traditional MATS pathway</button>';
+    h+='</div><p class="hint">Dimmed or dashed stages and labels on earlier decisions rewind the journey to another branch.</p>';
+  } else if(n.end){
+    h+='<p class="hint">The patient has not reached this outcome yet.</p>';
+  }
+  h+='</div></div>';
+  $("detail").innerHTML=h;
+}
+
+function pickAt(i,j){
+  var n=N[path[i].id];
+  path=path.slice(0,i+1);path[i].pick=j;
+  path.push({id:n.choices[j].to});
+  sel=path[path.length-1].id;update(true);
+}
+function advance(){
+  var l=path[path.length-1],n=N[l.id];
+  if(n.end||n.choices) return;
+  path.push({id:n.next});sel=n.next;update(true);
+}
+function moveTo(id){
+  var last=path.length-1,l=path[last],n=N[l.id];
+  if(!n.end&&!n.choices&&n.next===id){advance();return true;}
+  if(n.choices&&l.pick==null){
+    for(var j=0;j<n.choices.length;j++) if(n.choices[j].to===id){pickAt(last,j);return true;}
+  }
+  for(var i=last-1;i>=0;i--){
+    var m=N[path[i].id];
+    if(m.choices) for(var k=0;k<m.choices.length;k++){
+      if(m.choices[k].to===id&&k!==path[i].pick){pickAt(i,k);return true;}
+    }
+  }
+  return false;
+}
+
+function reset(key){
+  cur=key||cur;path=[{id:PW[cur].start}];sel=PW[cur].start;
+  document.body.setAttribute("data-path",cur==="trad"?"trad":"p");
+  build();update(false);
+  var m=$("map");m.scrollLeft=0;m.scrollTop=0;
+}
+function tabs(){
+  $("tabs").innerHTML=KEYS.map(function(k){return '<button type="button" role="tab" class="tab" data-key="'+k+'" aria-selected="'+(k===cur)+'">'+esc(PW[k].label)+'<small>'+esc(PW[k].sub)+'</small></button>'}).join("");
+}
+
+$("canvas").addEventListener("click",function(e){
+  var pill=e.target.closest(".pill");
+  if(pill&&!pill.disabled){
+    var src=pill.getAttribute("data-src"),j=+pill.getAttribute("data-j"),i=-1;
+    path.forEach(function(p,k){if(p.id===src) i=k});
+    if(i>=0&&path[i].pick!==j) pickAt(i,j);
+    return;
+  }
+  var nd=e.target.closest(".nd");if(!nd) return;
+  var id=nd.getAttribute("data-id");
+  if(movable(id)){moveTo(id);return;}
+  sel=id;update(false);
+});
+$("dock").addEventListener("click",function(e){
+  var t=e.target.closest("[data-act]");if(!t) return;
+  var a=t.getAttribute("data-act");
+  if(a==="move"){moveTo(t.getAttribute("data-id"));}
+  if(a==="restart"){reset();}
+  if(a==="goto"){cur=t.getAttribute("data-key");tabs();reset(cur);}
+});
+$("tabs").addEventListener("click",function(e){
+  var b=e.target.closest(".tab");if(!b) return;
+  cur=b.getAttribute("data-key");tabs();reset(cur);
+});
+$("restart").addEventListener("click",function(){reset()});
+
+var q=new URLSearchParams(location.search),inFrame=false;
+try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+if(q.get("embed")==="1"||(inFrame&&q.get("embed")!=="0")){document.documentElement.classList.add("embed");compact();}
+if(q.get("theme")==="light"||q.get("theme")==="dark") document.documentElement.setAttribute("data-theme",q.get("theme"));
+/* Inside a reveal.js deck, pass slide-navigation keys up to the deck so a clicker still works after clicking in here */
+if(inFrame) document.addEventListener("keydown",function(e){
+  var m={PageDown:"next",PageUp:"prev",ArrowRight:"next",ArrowLeft:"prev"}[e.key];
+  if(!m||e.altKey||e.ctrlKey||e.metaKey) return;
+  e.preventDefault();
+  window.parent.postMessage(JSON.stringify({method:m}),"*");
+});
+var want=q.get("path");if(want&&PW[want]) cur=want;
+tabs();reset(cur);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+project:
+  output-dir: docs
+  render:
+    - index.qmd
+  resources:
+    - pathway_journey.html
+    - biomarker_cutoffs.html
+    - pretest_probability.html
+
+format:
+  revealjs:
+    theme: [default, nhs-education.scss]
+    include-after-body:
+      - laser-pointer.html
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex, nofollow">
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    controls: true
+    progress: true
+    hash: true
+    transition: fade
+    background-transition: fade
+    auto-animate-duration: 0.8
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#005EB8"
+    footer: "Medical Education · Manchester Brain Health Centre · December 2026"

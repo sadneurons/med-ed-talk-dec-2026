@@ -1,0 +1,30 @@
+<!-- Laser pointer: press L to turn the mouse cursor into a red dot, L again to turn it off. -->
+<div class="laser-dot" hidden></div>
+<script>
+(function () {
+  const dot = document.querySelector('.laser-dot');
+  let on = false;
+
+  function toggle() {
+    on = !on;
+    document.body.classList.toggle('laser-on', on);
+    if (!on) dot.hidden = true;
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    if (!on) return;
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+    dot.hidden = false;
+  });
+  document.addEventListener('mouseleave', () => { dot.hidden = true; });
+
+  // Register the key with reveal.js so it also appears in the keyboard help (press ?)
+  function register() {
+    Reveal.addKeyBinding({ keyCode: 76, key: 'L', description: 'Toggle laser pointer' }, toggle);
+  }
+  if (window.Reveal) {
+    if (typeof Reveal.isReady === 'function' && Reveal.isReady()) register(); else Reveal.on('ready', register);
+  }
+})();
+</script>

@@ -1,0 +1,406 @@
+---
+title: "From uncertainty to action"
+subtitle: "Biomarkers, pathways and a Manchester model"
+author: "Dr. Ross A. Dunne"
+institute:
+  - "Clinical Director, Manchester Brain Health Centre"
+  - "Consultant Later Life Psychiatrist, GMMH NHS FT"
+  - "Clinical Senior Lecturer, University of Manchester"
+  - "Medical Education · 18 December 2026"
+---
+
+## Disclosures
+
+::: {.small-print}
+**Consultancy since 2016:** all activity is contracted through GMMH, with income returned to research and innovation: Lilly, Roche Diagnostics, Eisai, Danaher, Biogen, Alzheimer's Society, Alzheimer's Research UK, Linus Health, AInostics and Scottish Brain Sciences.
+
+**Grant review:** Alzheimer's Society, Alzheimer's Research UK, NIHR and international research funders.
+
+**Relevant to this talk:** the Manchester Brain Health Centre runs Roche Elecsys CSF assays and is a Roche proBrain Alliance site for plasma pTau217. Plasma pTau217 is not yet NICE-approved or commissioned in the NHS.
+
+**None:** no shares, options or personal or family financial links to industry.
+:::
+
+::: {.notes}
+Keep this brief. The purpose is to show an NHS implementation story, not to promote an assay or company.
+:::
+
+## Three questions
+
+:::: {.stats .three}
+::: {}
+1
+
+Can we diagnose earlier?
+:::
+
+::: {}
+2
+
+Can we use biomarkers safely?
+:::
+
+::: {}
+3
+
+Can we build the pathway around the patient?
+:::
+::::
+
+::: {.notes}
+Today is a clinical education story in three moves. First, why the current pathway fails. Second, how to interpret a biomarker rather than merely order it. Third, what changes when clinical service, laboratory and research are designed as one pathway.
+:::
+
+## Maisie {.bare}
+
+::: {.plate}
+![](images/harpurhey1949.jpg){fig-alt="A street in Harpurhey, Manchester, in 1949"}
+
+Harpurhey, 1949. © Manchester Libraries.
+:::
+
+::: {.notes}
+Maisie is a composite, not a real named patient. She is 72, lives in Harpurhey, and her family has noticed repeated stories. Use her to test the pathway at each point: what does this person actually experience?
+:::
+
+## The usual route
+
+{{< include figures/route_usual.html >}}
+
+::: {.say .fragment data-fragment-index=5}
+At re-referral: later diagnosis, fewer choices.
+:::
+
+::: {.notes}
+Walk the six stages. A wait of about 137 days, inconsistent imaging, a cognitive score, a syndromic label and advice to return when worse. At re-referral, the opportunity for early research participation and advance planning may already be reduced. The problem is not one poor appointment; it is the accumulation of uncertainty.
+:::
+
+## The same patient, a different disease
+
+{{< include figures/route_cancer.html >}}
+
+::: {.say .fragment data-fragment-index=5}
+Tissue diagnosis, treatment and research as standard.
+:::
+
+::: {.notes}
+The comparison is not a claim that dementia and cancer are biologically identical. It asks whether our pathway architecture is proportionate to the clinical consequences. In cancer, imaging, biopsy and molecular definition happen before the treatment decision. In routine dementia care, biological definition is usually absent.
+:::
+
+## Biology changes decisions
+
+:::: {.stat-row .compact}
+::: {.stat-callout .dark}
+[11,409]{.stat-value}
+[patients in IDEAS]{.stat-label}
+:::
+
+::: {.stat-callout .orange}
+[60–64%]{.stat-value}
+[had management changed after amyloid PET]{.stat-label}
+:::
+
+::: {.stat-callout}
+[72% → 16%]{.stat-value}
+[clinician uncertainty fell]{.stat-label}
+:::
+::::
+
+![](images/paper_ideas2019.svg){fig-alt="Changes in diagnosis and management after amyloid PET in the IDEAS study"}
+
+::: {.notes}
+IDEAS was a single-group study, not a randomised trial, but it is clinically important: when uncertainty was reduced, clinicians changed diagnosis and management in the majority of cases. A test has value when it changes a decision, not simply when it produces a number.
+:::
+
+## Greater Manchester is the test
+
+![](images/gm_map_imd.png){.map-figure fig-alt="Greater Manchester deprivation map"}
+
+::: {.notes}
+The pathway has to work across unequal deprivation, multiple trusts and a highly varied population. Advanced diagnostics imported into an unchanged service can widen inequality unless access, language, frailty and transport are designed into the model.
+:::
+
+## The service is already late
+
+![](images/gmmh_overview.svg){fig-alt="Comparison of GMMH memory clinic waits and national waits, with age by deprivation"}
+
+::: {.notes}
+GMMH performs better than the national comparison on time to diagnosis, but the local pathway still shows the same structural problem. We cannot make a biomarker strategy educationally credible if it begins after people have already progressed beyond early disease. Referral thresholds and detection matter as much as assay turnaround.
+:::
+
+## Start with one room
+
+::: {.photo}
+![](images/bhc/CSFRoss.png){fig-alt="A lumbar puncture performed in a converted clinical room"}
+
+**2023** First lumbar puncture, ECT recovery room.
+:::
+
+::: {.notes}
+The first Manchester Brain Health Clinic patients were seen in 2022. In 2023 the first lumbar puncture was performed in a repurposed ECT recovery room. The lesson is implementation: begin with a defined population, a safe clinical standard and a working relationship with the laboratory.
+:::
+
+## Make the result local
+
+{{< include figures/turnaround.html >}}
+
+::: {.say}
+CSF turnaround: 87 → 14 days.
+:::
+
+::: {.notes}
+The assay moved from an external specialist pathway to a local laboratory partnership in 2024. Turnaround fell from 87 to 14 days. This is one of the most important educational points: diagnostic innovation is often a logistics, governance and laboratory problem, not only a biomarker problem.
+:::
+
+## Who is actually eligible?
+
+![](images/gmmh_bhc_eligibility_cascade.svg){fig-alt="Treatment eligibility cascade among Manchester Brain Health Clinic referrals"}
+
+::: {.notes}
+These are early Manchester triage results. Out of 100 referrals, the licensing and practical criteria leave only a small group eligible for anti-amyloid therapy. Say clearly that the criteria, evidence and NICE position must be checked against the current position on the day of the talk. The service cannot be designed around five patients and ignore the other 95.
+:::
+
+## Before ordering the test
+
+:::: {.columns}
+::: {.column width="50%"}
+### A good biomarker
+
+- Answers a stated clinical question
+- Is analytically robust
+- Is validated against PET, CSF or autopsy
+- Performs across relevant populations
+- Changes a decision
+- Is affordable and acceptable
+:::
+
+::: {.column width="50%"}
+### The clinical preconditions
+
+- Define the intended population
+- Set action before viewing the result
+- Know the assay and laboratory
+- Understand renal and comorbidity effects
+- Plan for an uncertain result
+- Provide post-test follow-up
+:::
+::::
+
+::: {.notes}
+This is the distinction between biomarker availability and clinical use. A precise assay does not compensate for an unclear indication, an unvalidated cut-off or no plan for the result. Make the action at each branch explicit before the blood is taken.
+:::
+
+## Two cut-offs are safer than one
+
+```{=html}
+<iframe class="journey-frame" data-src="biomarker_cutoffs.html?embed=1" title="Interactive two-cut-off model for plasma pTau217"></iframe>
+```
+
+::: {.notes}
+Demonstrate the three zones. A lower cut-off prioritises sensitivity and rules out disease; an upper cut-off prioritises specificity and rules it in; the middle band continues to CSF or PET. Cut-offs belong to the assay and laboratory that derived them. They should not be transferred casually between platforms.
+:::
+
+## The prior probability matters
+
+```{=html}
+<iframe class="journey-frame" data-src="pretest_probability.html?embed=1" title="Interactive pre-test probability model"></iframe>
+```
+
+::: {.notes}
+Use two presets. A high result means something different in a self-presenting worried 65-year-old than in a 72-year-old with progressive cognitive impairment already assessed by a specialist. The same sensitivity and specificity produce different positive and negative predictive values. The result is not a diagnosis detached from the patient.
+:::
+
+## The consumer test problem
+
+:::: {.columns}
+::: {.column width="55%"}
+- A 65-year-old woman obtains a commercial pTau217 result
+- The report says **high likelihood of amyloid pathology**
+- There is no clinician between the result and the patient
+- Her referral report lacks a clinical context and transferable reference standard
+- At assessment she has mild cognitive impairment
+:::
+
+::: {.column width="45%"}
+::: {.report-card}
+[Illustrative report]{.report-tag}
+
+**Plasma pTau217**
+
+[0.11 pg/ml]{.report-value}
+
+[HIGH likelihood]{.report-band .high}
+
+[A test result is not a diagnosis.]{.report-foot}
+:::
+:::
+::::
+
+::: {.notes}
+This is an altered illustrative case. Commercial testing is already visible to primary care and specialist services. Our educational role is to interpret the result without endorsing the commercial pathway. The key addition of the clinic is context, reference-standard testing, communication and follow-up.
+:::
+
+## A blood test can remove a barrier
+
+:::: {.columns}
+::: {.column width="55%"}
+- A 72-year-old man has mild cognitive impairment
+- He is anticoagulated and wants a disease-modifying trial
+- PET through the NHS is unavailable for this purpose
+- He declines a lumbar puncture
+- Plasma pTau217 is above the local rule-in threshold
+:::
+
+::: {.column width="45%"}
+::: {.success-box}
+[What changed]{.box-title}
+
+The result supported referral to trial screening.
+
+Amyloid PET was positive; randomisation followed.
+:::
+
+::: {.warning-box}
+[What did not change]{.box-title}
+
+The blood test was triage, not confirmation.
+
+The trial still confirmed amyloid status by PET.
+:::
+:::
+::::
+
+::: {.notes}
+This is the positive use case. A blood biomarker can make a referral worthwhile and avoid losing a patient who cannot or will not have lumbar puncture. Keep the distinction between clinical trial triage, commissioned diagnosis and treatment eligibility explicit.
+:::
+
+## Most patients still need something else
+
+:::: {.pair}
+::: {}
+![](images/lab_flow_healthy.png){fig-alt="Blood-flow map of a healthy mouse brain"}
+
+Healthy
+:::
+
+::: {.fragment}
+![](images/lab_flow_alz.png){fig-alt="Blood-flow map from an Alzheimer's disease model"}
+
+Alzheimer's model
+:::
+::::
+
+::: {.say}
+The clinic identifies biology. The programme asks what to do next.
+:::
+
+::: {.notes}
+Only a minority will be eligible for an anti-amyloid therapy. Almost all of the others have modifiable risk or vascular disease. The Greenstein laboratory work gives one route from clinical observation to mechanistic intervention. The images are from a mouse model; do not present them as a direct patient measurement.
+:::
+
+## From mechanism to measure
+
+{{< include figures/artery.html >}}
+
+::::: {.say .r-stack}
+::: {.fragment .fade-out data-fragment-index=0}
+Healthy artery.
+:::
+
+::: {.fragment .fade-in-then-out data-fragment-index=0}
+Hypertension.
+:::
+
+::: {.fragment .fade-in-then-out data-fragment-index=1}
+Amyloid in the vessel wall.
+:::
+
+::: {.fragment .fade-in data-fragment-index=2}
+A treatment target.
+:::
+:::::
+
+::: {.notes}
+The diagram is illustrative, not clinical data. High blood pressure and amyloid can impair arterial relaxation. The translational problem is how to measure the target in patients, repeatedly and safely enough to run a trial. This is why imaging, proteomics and clinical care need to sit together.
+:::
+
+## Build one clinic, not five hand-offs
+
+::: {.photo}
+![](images/clinic_mri.jpg){fig-alt="MRI control room at the Manchester joint clinic"}
+
+**One visit:** imaging, cognition, biomarker, vascular assessment.
+:::
+
+::: {.notes}
+The joint GMMH–MFT clinic in the NIHR Clinical Research Facility brings people, equipment and expertise together. A one-stop visit is both a patient-centred service design and a research platform. Educationally, ask learners to map the hand-offs in their own pathway and decide which are clinically justified.
+:::
+
+## What a partnership makes possible
+
+{{< include figures/partners.html >}}
+
+::: {.say .fragment data-fragment-index=5}
+GMMH · MFT · University · commissioners · society · industry
+:::
+
+::: {.notes}
+No single organisation can deliver all of this: clinical authority, diagnostic laboratory, imaging, academic methods, commissioning, patient follow-up and sustainable finance are different capabilities. A partnership is not a list of logos; the important work is agreeing clinical governance, data, staff, risk and the route to ordinary commissioning.
+:::
+
+## A route designed around Maisie
+
+{{< include figures/route_both.html >}}
+
+::: {.say .fragment data-fragment-index=5}
+Diagnosed while she still has capacity.
+:::
+
+::: {.notes}
+Compare the old route above with the proposed one-stop route below. The route aims to combine assessment, imaging, a blood or CSF biomarker, vascular treatment and research eligibility in a usable clinical answer. The modelled timing must be replaced with measured local data as the service matures.
+:::
+
+## What to teach
+
+:::: {.stats}
+::: {}
+1
+
+Define the decision before the test.
+:::
+
+::: {}
+2
+
+Use an assay-specific, laboratory-specific cut-off.
+:::
+
+::: {}
+3
+
+Interpret the result through prior probability.
+:::
+
+::: {}
+4
+
+Design the pathway, not just the clinic.
+:::
+::::
+
+::: {.notes}
+Translate the implementation story into everyday teaching. Case discussions should ask what would happen after a positive, negative and uncertain result. Learners need the statistical model, but also communication, equity, consent, hand-offs and follow-up.
+:::
+
+## Four take-homes
+
+1. **Diagnostic uncertainty is expensive for patients.**
+2. **Biomarkers are useful when tied to a decision, not when detached from context.**
+3. **The difficult work is local implementation: laboratory, access, governance and follow-up.**
+4. **The service must help the 95 as well as identify the 5.**
+
+# Questions {.section-slide}
+
+::: {.notes}
+Invite questions. Spare interactive slides for a deeper discussion are available in the source folders, but the main deck ends on the four take-home points.
+:::

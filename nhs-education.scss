@@ -1,0 +1,202 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Helvetica Neue", Arial, Helvetica, sans-serif;
+$presentation-font-size-root: 30px;
+$body-bg: #0A1120;
+$body-color: #F2F4F5;
+$link-color: #41B6E6;
+$presentation-heading-color: #8A99AD;
+$presentation-heading-font-weight: 600;
+
+/*-- scss:rules --*/
+/* A dark stage. One idea per slide: a picture, and a line of words at the foot.
+   Yellow is "the one": Maisie, the first grant, the first clinic. */
+:root { --bg: #0A1120; --ink: #F2F4F5; --mute: #8A99AD; --one: #FFB81C; --clin: #41B6E6; --lab: #E86AA6; --as: #5CC878; --bad: #FF5A4F; --dim: #2A3547; }
+.reveal { color: var(--ink); }
+.reveal .slides { text-align: left; }
+.reveal .slides section { padding: 0; }
+/* the heading names the slide; on screen it is a small marker */
+.reveal .slides section > h2 { font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); font-weight: 600; margin: 0 0 18px 0; }
+.reveal .slides section.bare > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reveal .slide-number, .reveal .progress, .reveal .slide-menu-button { display: none !important; }
+.reveal .footer { display: none; }
+/* title */
+.reveal #title-slide { text-align: left; }
+.reveal #title-slide h1.title { font-size: 72px; color: var(--ink); font-weight: 700; margin: 150px 0 10px 0; }
+.reveal #title-slide .subtitle { font-size: 34px; color: var(--one); margin: 0 0 60px 0; }
+.reveal #title-slide .quarto-title-author-name { font-size: 26px; color: var(--ink); }
+.reveal #title-slide .quarto-title-affiliation, .reveal #title-slide .date { font-size: 17px; color: var(--mute); margin: 2px 0; }
+.reveal .small-print { font-size: 17px; line-height: 1.4; color: var(--mute); }
+.reveal .small-print strong { color: var(--ink); }
+
+/* the line of words at the foot */
+.reveal .say { position: absolute; left: 0; right: 0; top: 548px; margin: 0; font-size: 34px; line-height: 1.25; color: var(--ink); }
+.reveal .say p { margin: 0; }
+.reveal .say .n { font-size: 78px; font-weight: 700; color: var(--one); margin-right: .22em; line-height: 1; vertical-align: -6px; }
+.reveal .say.r-stack { display: grid; justify-items: start; }
+.reveal .say.r-stack > * { margin: 0; grid-area: 1 / 1; }
+.reveal .say em { font-style: normal; color: var(--mute); font-size: 22px; }
+
+/* movement cards: two words */
+.reveal .slides section.card { height: 100%; }
+.reveal .slides section.card > h2 { position: absolute; left: 0; top: 250px; font-size: 110px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 700; margin: 0; }
+.reveal .slides section.card > h2 span.one { color: var(--one); }
+
+/* the dot that is Maisie */
+.reveal .maisie { position: absolute; border-radius: 50%; background: var(--one); }
+.reveal .who { position: absolute; font-size: 30px; line-height: 1.3; color: var(--mute); }
+.reveal .who strong { display: block; font-size: 96px; line-height: 1.05; color: var(--ink); }
+.reveal .who em { display: block; font-style: normal; font-size: 19px; margin-top: 18px; }
+
+/* figures */
+.reveal svg.fig { display: block; position: absolute; left: 0; top: 60px; width: 1280px; height: auto; }
+.reveal svg.fig text { font-family: inherit; fill: var(--ink); }
+.reveal svg.fig text.mute { fill: var(--mute); }
+.reveal .fragment.state { display: none; }
+
+/* a grid of people, as positioned dots (so the Maisie dot can travel between slides) */
+.reveal .people { position: absolute; left: 0; top: 80px; }
+.reveal .people i { position: absolute; border-radius: 50%; background: #5A6A82; display: block; }
+.reveal .people i.maisie { background: var(--one); position: absolute; }
+.reveal .people i.fragment.tested { opacity: 1; visibility: inherit; transition: all .8s ease; }
+.reveal .people i.fragment.tested.visible { background: var(--clin); transform: scale(2.6); box-shadow: 0 0 0 3px var(--bg); z-index: 2; }
+
+/* unit dots in svg */
+.reveal svg.fig circle.p { fill: #7C8BA1; transition: fill .7s ease, opacity .7s ease; }
+.reveal svg.fig .fragment.out, .reveal svg.fig .fragment.extend, .reveal svg.fig .fragment.fill { opacity: 1; visibility: inherit; }
+.reveal svg.fig .fragment.out.visible circle.p { fill: #1E2838; }
+.reveal .state.others.visible ~ svg.fig .fragment.out.visible circle.p { fill: #D9822B; }
+.reveal svg.fig circle.m { fill: var(--one); }
+
+/* bars */
+.reveal svg.fig text.left { font-size: 30px; fill: var(--mute); }
+.reveal svg.fig text.val { font-size: 46px; font-weight: 700; }
+.reveal svg.fig .fragment.extend rect { transform: scaleX(0); transform-box: fill-box; transform-origin: left; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.reveal svg.fig .fragment.extend.visible rect { transform: scaleX(1); }
+.reveal svg.fig .fragment.extend text { opacity: 0; transition: opacity .4s ease .8s; }
+.reveal svg.fig .fragment.extend.visible text { opacity: 1; }
+
+/* route */
+.reveal svg.fig text.a { font-size: 25px; font-weight: 700; }
+.reveal svg.fig text.b { font-size: 19px; fill: var(--mute); }
+.reveal svg.fig g.ghost { opacity: .4; }
+
+/* artery */
+.reveal svg.fig .wall { fill: #6B2030; stroke: #FF7A7A; stroke-width: 5; }
+.reveal svg.fig .lumen { fill: var(--bg); stroke: #FF7A7A; stroke-width: 4; r: 120px; transition: r 1.2s ease; }
+.reveal svg.fig .amy { fill: var(--one); opacity: 0; transition: opacity .8s ease; }
+.reveal svg.fig .track { fill: var(--dim); }
+.reveal svg.fig .flow { fill: #FF5A4F; transform-box: fill-box; transform-origin: left; transition: transform 1.2s ease; }
+.reveal svg.fig text.lbl { font-size: 28px; fill: var(--mute); }
+.reveal .state.a1.visible ~ svg.fig .lumen { r: 84px; }
+.reveal .state.a1.visible ~ svg.fig .flow { transform: scaleX(.62); }
+.reveal .state.a2.visible ~ svg.fig .lumen { r: 58px; }
+.reveal .state.a2.visible ~ svg.fig .flow { transform: scaleX(.38); }
+.reveal .state.a2.visible ~ svg.fig .amy { opacity: 1; }
+.reveal .state.a3.visible ~ svg.fig .lumen { r: 110px; }
+.reveal .state.a3.visible ~ svg.fig .flow { transform: scaleX(.9); }
+
+/* two strands */
+.reveal svg.fig.strands path { fill: none; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.reveal section.present svg.fig.strands path { animation: draw 2.2s .4s ease-in-out forwards; }
+.reveal section.present svg.fig.strands path.late { animation-delay: 3.4s; animation-duration: 1.2s; }
+.reveal svg.fig.strands .pt, .reveal svg.fig.strands .tie { opacity: 0; }
+.reveal section.present svg.fig.strands .pt { animation: appear .6s 1.8s ease forwards; }
+.reveal section.present svg.fig.strands .tie { animation: appear .6s 2.6s ease forwards; }
+.reveal section.present svg.fig.strands .pt.late { animation-delay: 4.4s; }
+.reveal svg.fig.strands text { font-size: 23px; }
+.reveal svg.fig.strands text.who { font-size: 34px; font-weight: 700; }
+.reveal svg.fig.strands text.where { font-size: 19px; fill: var(--mute); }
+.reveal svg.fig.strands line { stroke: var(--mute); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+@media print, (prefers-reduced-motion: reduce) {
+  .reveal svg.fig.strands path { stroke-dashoffset: 0; animation: none !important; }
+  .reveal svg.fig.strands .pt, .reveal svg.fig.strands .tie { opacity: 1; animation: none !important; }
+}
+
+/* the missing measure */
+.reveal svg.fig text.in { font-size: 28px; font-weight: 700; fill: #0A1120; }
+.reveal svg.fig text.in.s { font-size: 19px; font-weight: 400; }
+.reveal svg.fig text.under { font-size: 27px; }
+.reveal svg.fig line.gap { stroke: #5A6A82; stroke-width: 5; stroke-dasharray: 4 14; stroke-linecap: round; }
+.reveal svg.fig line.span { stroke: var(--ink); stroke-width: 7; }
+.reveal svg.fig .missing circle { fill: none; stroke: #5A6A82; stroke-width: 4; stroke-dasharray: 8 10; }
+.reveal svg.fig .missing text { font-size: 64px; font-weight: 700; fill: #5A6A82; }
+
+/* foundation */
+.reveal svg.fig text.base { font-size: 34px; font-weight: 700; fill: #0A1120; }
+.reveal svg.fig text.base.s { font-size: 20px; font-weight: 400; }
+.reveal svg.fig text.blk { font-size: 24px; font-weight: 600; fill: #0A1120; }
+
+/* the field: one dot is £14,000. The view starts on the first dot and pulls back on the first key press. */
+.reveal svg.fig.field { transform: translate(596px, 264px) scale(34); transform-origin: 4px 6px; transition: transform 3.4s cubic-bezier(.65, 0, .2, 1); }
+.reveal .state.zoom.visible ~ svg.fig.field { transform: none; }
+.reveal svg.fig.field circle { fill: #1C2636; transition: fill 1.4s ease, opacity 1.4s ease; }
+.reveal svg.fig.field circle.first { fill: var(--one); }
+.reveal svg.fig.field .fragment { opacity: 1; visibility: inherit; }
+.reveal svg.fig.field .fragment.visible circle { fill: var(--c); }
+.reveal svg.fig.field .fragment.visible circle.soft { opacity: .45; }
+
+/* map */
+.reveal svg.fig path.land { fill: #1B2638; stroke: #33425A; stroke-width: 1; }
+.reveal svg.fig.ukmap text { font-size: 21px; }
+.reveal svg.fig.ukmap text.m { font-size: 28px; font-weight: 700; fill: var(--one); }
+
+/* photographs */
+.reveal .photo { position: absolute; left: 0; top: 50px; display: flex; gap: 50px; align-items: center; height: 600px; }
+.reveal .photo img { max-height: 600px; max-width: 800px; margin: 0; border-radius: 3px; display: block; }
+.reveal .photo p { margin: 0; font-size: 34px; line-height: 1.3; max-width: 400px; }
+.reveal .photo p:has(img) { max-width: none; flex: 0 0 auto; }
+.reveal .photo p strong { display: block; font-size: 78px; color: var(--one); line-height: 1.05; margin-bottom: 10px; }
+.reveal .pair { position: absolute; left: 0; top: 50px; display: flex; gap: 46px; }
+.reveal .pair img { height: 410px; width: auto; margin: 0; display: block; border-radius: 3px; }
+.reveal .pair p { margin: 12px 0 0 0; font-size: 28px; color: var(--mute); }
+.reveal iframe.journey-frame, .reveal iframe.lab-frame { display: block; width: 100%; height: 600px; border: 0; border-radius: 4px; background: #fff; }
+.reveal .laser-dot { position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #ff2d2d; box-shadow: 0 0 10px 3px rgba(255,45,45,.7); pointer-events: none; z-index: 9999; }
+body.laser-on, body.laser-on * { cursor: none !important; }
+
+.reveal #title-slide .quarto-title-authors { display: block; margin: 0; }
+.reveal #title-slide .quarto-title-author { text-align: left; padding: 0; margin: 0; }
+.reveal #title-slide .quarto-title-affiliation { text-align: left; }
+
+.reveal svg.fig.partners text { font-size: 30px; }
+
+/* the yellow dot that travels through the deck (dot.html) */
+.reveal .slides .thedot { position: absolute; left: 0; top: 682px; width: 14px; height: 14px; border-radius: 50%; background: var(--one); opacity: 0; z-index: 4; pointer-events: none;
+  transition: left 1.3s cubic-bezier(.6,0,.2,1), top 1.3s cubic-bezier(.6,0,.2,1), width 1.3s cubic-bezier(.6,0,.2,1), height 1.3s cubic-bezier(.6,0,.2,1), opacity .7s ease; }
+@media print { .reveal .slides .thedot { display: none; } }
+/* the wait: this stretch of the route draws itself, a little slower than the rest */
+.reveal svg.fig .fragment.wait { opacity: 1; visibility: inherit; }
+.reveal svg.fig .fragment.wait line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.reveal svg.fig .fragment.wait.visible line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease-in-out; }
+.reveal svg.fig .fragment.wait circle, .reveal svg.fig .fragment.wait text { opacity: 0; }
+.reveal svg.fig .fragment.wait.visible circle, .reveal svg.fig .fragment.wait.visible text { opacity: 1; transition: opacity .5s ease 1.4s; }
+/* a full photograph with a credit line */
+.reveal .plate { position: absolute; left: 0; top: 40px; }
+.reveal .plate img { height: 590px; width: auto; margin: 0; display: block; filter: grayscale(1) contrast(1.05); border-radius: 3px; }
+.reveal .plate p { margin: 10px 0 0 0; font-size: 17px; color: var(--mute); }
+
+/* the breast-lump route as a second ghost, and the Christie timeline */
+.reveal svg.fig g.ghost2 { opacity: .7; }
+.reveal svg.fig.christie line.spine { stroke: #5A6A82; stroke-width: 5; }
+.reveal svg.fig.christie text.yr { font-size: 30px; font-weight: 700; fill: var(--ink); }
+.reveal svg.fig.christie text.t { font-size: 19px; }
+
+/* ---------------------------------------------------------------- spare slides */
+.reveal svg.fig .fragment.amber { opacity: 1; visibility: inherit; }
+.reveal svg.fig .fragment.amber.visible circle.p { fill: #D9822B; }
+.reveal table { border-collapse: collapse; width: 100%; margin: 26px 0 0 0; font-size: 25px; }
+.reveal table th { text-align: left; font-weight: 700; color: var(--mute); border-bottom: 2px solid #33425A; padding: 9px 14px 9px 0; }
+.reveal table td { border-bottom: 1px solid #1F2A3C; padding: 9px 14px 9px 0; vertical-align: top; }
+.reveal table tr:last-child td { border-bottom: 0; }
+.reveal .note { margin: 18px 0 0 0; font-size: 19px; color: var(--mute); }
+.reveal .card-white { position: absolute; left: 0; top: 56px; }
+.reveal .card-white img { background: #fff; padding: 14px; box-sizing: border-box; border-radius: 4px; max-height: 590px; max-width: 1200px; margin: 0; display: block; }
+.reveal .stats { position: absolute; left: 0; top: 150px; width: 1280px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.reveal .stats.three { grid-template-columns: repeat(3, 1fr); }
+.reveal .stats > div { border-top: 3px solid var(--clin); padding-top: 16px; }
+.reveal .stats p { margin: 0; font-size: 24px; line-height: 1.25; color: var(--mute); }
+.reveal .stats p:first-child { font-size: 62px; white-space: nowrap; font-weight: 700; line-height: 1; color: var(--ink); margin-bottom: 12px; }
+
+.reveal .slides section.tight table { font-size: 21px; margin-top: 12px; }
+.reveal .slides section.tight table td, .reveal .slides section.tight table th { padding: 7px 14px 7px 0; }
