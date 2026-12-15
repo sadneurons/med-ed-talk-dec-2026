@@ -6,6 +6,7 @@ project:
     - pathway_journey.html
     - biomarker_cutoffs.html
     - pretest_probability.html
+    - interactive/ASL-interactive.html
 
 format:
   revealjs:
@@ -13,6 +14,7 @@ format:
     include-after-body:
       - laser-pointer.html
       - dot.html
+      - slide-focus.html
     include-in-header:
       text: |
         <meta name="robots" content="noindex, nofollow">

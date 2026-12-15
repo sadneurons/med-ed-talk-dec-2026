@@ -477,6 +477,18 @@ Second press: the drug discovery and development work with the Drug Discovery In
 
 <!-- ============ 5 THE MONEY ============ -->
 
+## Arterial spin labelling
+
+```{=html}
+<iframe class="journey-frame" style="background:#10141C" data-src="interactive/ASL-interactive.html?embed=1&amp;controls=1&amp;theme=dark" title="Interactive animation of arterial spin labelling MRI: blood water is labelled in the neck, imaged in the brain and compared with a control image to map blood flow. A second view lets you change arrival time and post-labelling delay."></iframe>
+```
+
+::: {.notes}
+4 TOGETHER. How arterial spin labelling measures brain blood flow. The film starts by itself and is silent; click the picture or press Space after clicking it to pause.
+Full film 4 min 22 s. Chapters on the right jump to any step: the basic method (label, wait, image, control, subtract) ends at 1:42. "Explore timing" shows late arrival looking like low flow.
+The clicker and arrow keys still change slide. All images are simulations, not patient data.
+:::
+
 ## BHC route {data-dot="74,334,32"}
 
 {{< include figures/route_both.html >}}

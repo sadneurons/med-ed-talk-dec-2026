@@ -4,7 +4,8 @@
 
 The slide bodies, animations, figures, speaker notes and interactive content below
 are taken verbatim from the Roche Dublin and Alzheimer's Society executive decks.
-Only their order has changed. A Roche slide marked with the light NHS treatment and
+Only their order has changed. The one addition is the arterial spin labelling
+animation (slide 26), defined in `build_deck.py`. A Roche slide marked with the light NHS treatment and
 an executive-deck slide marked with the dark treatment are deliberate visual
 signposts: evidence and interpretation, then narrative and implementation.
 
@@ -49,13 +50,14 @@ signposts: evidence and interpretation, then narrative and implementation.
 23. Two strands
 24. Joint clinic
 25. Navigate measures
-26. BHC route
-27. The partnership
+26. Arterial spin labelling: an interactive animation
+27. BHC route
+28. The partnership
 
 ### 6. Close — 3 minutes
 
-28. Take-home messages
-29. Questions
+29. Take-home messages
+30. Questions
 
 ## Presentation notes
 
@@ -64,6 +66,8 @@ signposts: evidence and interpretation, then narrative and implementation.
   system and yellow "one" motif.
 - The alternation is intentional: light slides are for evidence; dark slides are for
   the Manchester story.
+- The arterial spin labelling film runs 4 min 22 s in full; the basic method ends at
+  1:42. Section 5 has no extra time allotted for it.
 - Preserve all speaker notes and reveal fragments. Run through the deck in the
   speaker view (`S`) before delivery.
 
@@ -72,7 +76,7 @@ signposts: evidence and interpretation, then narrative and implementation.
 1. Confirm that all treatment, NICE and commissioning statements are current.
 2. Confirm the "220" diagnosis count and any other figures marked `CHECK` in notes.
 3. Confirm the route diagram's modelled timings before presenting them as current.
-4. Test the two interactive biomarker models in the venue browser.
+4. Test the two interactive biomarker models and the arterial spin labelling animation in the venue browser.
 5. Confirm image permissions for the Harpurhey, laboratory and clinic photographs.
 
 ## Rebuilding

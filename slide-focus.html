@@ -1,0 +1,13 @@
+<!-- After a click inside an interactive model the keyboard focus stays in its frame, which reveal.js
+     unloads on the next slide: the clicker would then stop working. Take the focus back on every slide change. -->
+<script>
+(function () {
+  function setup() {
+    Reveal.on('slidechanged', function () {
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME') { a.blur(); window.focus(); }
+    });
+  }
+  if (window.Reveal) { if (typeof Reveal.isReady === 'function' && Reveal.isReady()) setup(); else Reveal.on('ready', setup); }
+})();
+</script>

@@ -34,11 +34,26 @@ SEQUENCE = [
     ("alz", "Two strands"),
     ("alz", "Joint clinic"),
     ("alz", "Navigate measures"),
+    ("local", "Arterial spin labelling"),
     ("alz", "BHC route"),
     ("alz", "The partnership"),
     ("roche", "Take-home messages"),
     ("alz", "Questions"),
 ]
+
+# Slides that exist only in this deck.
+LOCAL = r"""## Arterial spin labelling
+
+```{=html}
+<iframe class="journey-frame" style="background:#10141C" data-src="interactive/ASL-interactive.html?embed=1&amp;controls=1&amp;theme=dark" title="Interactive animation of arterial spin labelling MRI: blood water is labelled in the neck, imaged in the brain and compared with a control image to map blood flow. A second view lets you change arrival time and post-labelling delay."></iframe>
+```
+
+::: {.notes}
+4 TOGETHER. How arterial spin labelling measures brain blood flow. The film starts by itself and is silent; click the picture or press Space after clicking it to pause.
+Full film 4 min 22 s. Chapters on the right jump to any step: the basic method (label, wait, image, control, subtract) ends at 1:42. "Explore timing" shows late arrival looking like low flow.
+The clicker and arrow keys still change slide. All images are simulations, not patient data.
+:::
+"""
 
 FRONT = """---
 title: "From uncertainty to action"
@@ -74,7 +89,7 @@ def add_class(block: str, class_name: str) -> str:
     return "\n".join(lines)
 
 
-sources = {"roche": read_slides(ROCHE), "alz": read_slides(ALZ)}
+sources = {"roche": read_slides(ROCHE), "alz": read_slides(ALZ), "local": [LOCAL]}
 indexes = {
     source: [block for block in blocks if block.startswith("#")]
     for source, blocks in sources.items()
@@ -107,6 +122,11 @@ roche_support = re.sub(
     r"(?<![\w-])\.reveal\b",
     ".reveal section.roche-light",
     roche_support,
+)
+# .slides is an ancestor of the section, so rules that name both need the class on the section itself.
+roche_support = roche_support.replace(
+    ".reveal section.roche-light .slides section",
+    ".reveal .slides section.roche-light",
 )
 roche_support += r"""
 

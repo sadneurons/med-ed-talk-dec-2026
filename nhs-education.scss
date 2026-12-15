@@ -576,7 +576,7 @@ body.laser-on, body.laser-on * { cursor: none !important; }
   --peel: 34px; /* small dog-ear before the click */
   transition: --peel 1.7s cubic-bezier(0.5, 0.05, 0.3, 1);
 }
-.reveal section.roche-light .slides section .fragment.page-turn { opacity: 1; visibility: inherit; }
+.reveal .slides section.roche-light .fragment.page-turn { opacity: 1; visibility: inherit; }
 .reveal section.roche-light .fragment.page-turn.visible { --peel: 1100px; } /* past width + height: fully peeled */
 .reveal section.roche-light .paper-back,
 .reveal section.roche-light .paper-front,
@@ -800,7 +800,7 @@ body.laser-on, body.laser-on * { cursor: none !important; }
   border-radius: 4px;
   box-shadow: 0 1px 4px rgba(33, 43, 50, 0.25);
 }
-.reveal section.roche-light .slides section > h2 { padding-right: 100px; }
+.reveal .slides section.roche-light > h2 { padding-right: 100px; }
 @media print { .deck-qr { display: none; } }
 
 /* ================================================================
