@@ -71,6 +71,9 @@ institute:
   - "Clinical Director, Manchester Brain Health Centre"
   - "Consultant Later Life Psychiatrist, GMMH NHS FT"
   - "Clinical Senior Lecturer, University of Manchester"
+  - "Director, GM Dementia Research Centre"
+  - "Co-Chair, UK Brain Health Coalition"
+  - "Dementia and Neurodegeneration Specialty Lead, NIHR RDN North West England"
   - "Medical Education · 18 December 2026"
 ---
 """
