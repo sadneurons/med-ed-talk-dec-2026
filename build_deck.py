@@ -9,6 +9,7 @@ ALZ_STYLE = Path("/home/tenebris/Desktop/ASThursday261126/one.scss")
 ROCHE_STYLE = Path("/home/tenebris/Desktop/Roche Dublin Talk/nhs.scss")
 
 SEQUENCE = [
+    # Part 1: clinical
     ("alz", "Disclosures"),
     ("alz", "Harpurhey"),
     ("alz", "Composite case"),
@@ -22,16 +23,18 @@ SEQUENCE = [
     ("roche", "The Manchester Brain Health Centre: 2015 to 2026"),
     ("alz", "First procedure"),
     ("alz", "Local laboratory"),
+    ("alz", "Joint clinic"),
     ("roche", "Two cut-offs for plasma pTau217"),
     ("roche", "Pre-test probability"),
+    ("alz", "BHC route"),
+    ("alz", "The partnership"),
+    # Part 2: research
+    ("local", "Research"),
     ("alz", "Blood flow"),
     ("alz", "Artery model"),
     ("alz", "Two strands"),
-    ("alz", "Joint clinic"),
     ("alz", "Navigate measures"),
     ("local", "Arterial spin labelling"),
-    ("alz", "BHC route"),
-    ("alz", "The partnership"),
     ("alz", "Subsequent investment"),
     ("alz", "Society funding"),
     ("alz", "Christie history"),
@@ -40,6 +43,13 @@ SEQUENCE = [
 ]
 
 # Slides that exist only in this deck.
+DIVIDER = r"""## Research {.card data-dot="none"}
+
+::: {.notes}
+PART 2: RESEARCH. From the clinic to the laboratory, the measures that join them, and the funding and building that follow.
+:::
+"""
+
 LOCAL = r"""## Arterial spin labelling
 
 ```{=html}
@@ -87,7 +97,7 @@ def add_class(block: str, class_name: str) -> str:
     return "\n".join(lines)
 
 
-sources = {"roche": read_slides(ROCHE), "alz": read_slides(ALZ), "local": [LOCAL]}
+sources = {"roche": read_slides(ROCHE), "alz": read_slides(ALZ), "local": [DIVIDER, LOCAL]}
 indexes = {
     source: [block for block in blocks if block.startswith("#")]
     for source, blocks in sources.items()

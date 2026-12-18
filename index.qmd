@@ -255,6 +255,20 @@ CSF result turnaround.
 Because of the CSF service the clinic was selected for the global Roche proBrain Alliance; the plasma pTau217 blood test is set up and ready.
 :::
 
+## Joint clinic
+
+::: {.photo}
+![](images/clinic_mri.jpg){fig-alt="A radiographer at the MRI control desk, with a patient in the scanner beyond the window"}
+
+**2024** Joint GMMH–MFT clinic, NIHR Clinical Research Facility.
+:::
+
+::: {.notes}
+4 TOGETHER. October 2024, ground floor of the NIHR Clinical Research Facility. GMMH and MFT staff in one clinic, the first of its kind. In one visit: MRI, cognitive testing, blood test, blood pressure, with treatment changed in clinic. Brain Health Advisers, funded by Alzheimer's Society, follow people up.
+Partners: GMMH, MFT, the University of Manchester, commissioners, Alzheimer's Society, industry. The research runs through the Greater Manchester Dementia Research Centre.
+Photograph: cropped from the BBC News story. ASSET WANTED: a photograph of the joint team.
+:::
+
 ## Two cut-offs for plasma pTau217: an interactive model {.roche-light}
 
 ```{=html}
@@ -266,6 +280,34 @@ Because of the CSF service the clinic was selected for the global Roche proBrain
 ```{=html}
 <iframe class="journey-frame" data-src="pretest_probability.html?embed=1" title="Interactive model: positive and negative predictive value of a plasma pTau217 result against the chance of amyloid before the test, with presets for patient groups and test performance"></iframe>
 ```
+
+## BHC route {data-dot="74,334,32"}
+
+{{< include figures/route_both.html >}}
+
+::: {.say .fragment data-fragment-index=5}
+Diagnosed while she has capacity.
+:::
+
+::: {.notes}
+7 MAISIE. Six key presses. Above, greyed: her usual memory route, and the breast-lump route. Below, the same person in this clinic, station for station with the breast-lump route.
+One visit to the Brain Health Clinic. MRI as standard. A biomarker from blood or CSF: the equivalent of the biopsy. A diagnosis in four domains: biology, cognition, daily functioning, clinical risk. Treatment that day: her blood pressure. Research offered as standard.
+She keeps the capacity to choose.
+:::
+
+## The partnership {.bare data-dot="540,230,200"}
+
+{{< include figures/partners.html >}}
+
+::: {.notes}
+7 MAISIE. Six key presses. Maisie's dot in the centre; one partner attaches on each press: GMMH, MFT, the University of Manchester, commissioners, Alzheimer's Society, industry. The research runs through the Greater Manchester Dementia Research Centre. End here.
+:::
+
+## Research {.card data-dot="none"}
+
+::: {.notes}
+PART 2: RESEARCH. From the clinic to the laboratory, the measures that join them, and the funding and building that follow.
+:::
 
 ## Blood flow
 
@@ -331,20 +373,6 @@ The laboratory has candidate compounds; the drug discovery work is with the Drug
 2022: I asked Adam how best to measure cardiovascular risk in my patients. Then: how to get two trusts working together, and how a clinic could be used to develop and test drugs. Complementary expertise: clinical trials and phenotyping; vascular biology.
 :::
 
-## Joint clinic
-
-::: {.photo}
-![](images/clinic_mri.jpg){fig-alt="A radiographer at the MRI control desk, with a patient in the scanner beyond the window"}
-
-**2024** Joint GMMH–MFT clinic, NIHR Clinical Research Facility.
-:::
-
-::: {.notes}
-4 TOGETHER. October 2024, ground floor of the NIHR Clinical Research Facility. GMMH and MFT staff in one clinic, the first of its kind. In one visit: MRI, cognitive testing, blood test, blood pressure, with treatment changed in clinic. Brain Health Advisers, funded by Alzheimer's Society, follow people up.
-Partners: GMMH, MFT, the University of Manchester, commissioners, Alzheimer's Society, industry. The research runs through the Greater Manchester Dementia Research Centre.
-Photograph: cropped from the BBC News story. ASSET WANTED: a photograph of the joint team.
-:::
-
 ## Navigate measures
 
 {{< include figures/bridge.html >}}
@@ -366,28 +394,6 @@ Second press: the drug discovery and development work with the Drug Discovery In
 4 TOGETHER. How arterial spin labelling measures brain blood flow. The film starts by itself and is silent; click the picture or press Space after clicking it to pause.
 Full film 4 min 22 s. Chapters on the right jump to any step: the basic method (label, wait, image, control, subtract) ends at 1:42. "Explore timing" shows late arrival looking like low flow.
 The clicker and arrow keys still change slide. All images are simulations, not patient data.
-:::
-
-## BHC route {data-dot="74,334,32"}
-
-{{< include figures/route_both.html >}}
-
-::: {.say .fragment data-fragment-index=5}
-Diagnosed while she has capacity.
-:::
-
-::: {.notes}
-7 MAISIE. Six key presses. Above, greyed: her usual memory route, and the breast-lump route. Below, the same person in this clinic, station for station with the breast-lump route.
-One visit to the Brain Health Clinic. MRI as standard. A biomarker from blood or CSF: the equivalent of the biopsy. A diagnosis in four domains: biology, cognition, daily functioning, clinical risk. Treatment that day: her blood pressure. Research offered as standard.
-She keeps the capacity to choose.
-:::
-
-## The partnership {.bare data-dot="540,230,200"}
-
-{{< include figures/partners.html >}}
-
-::: {.notes}
-7 MAISIE. Six key presses. Maisie's dot in the centre; one partner attaches on each press: GMMH, MFT, the University of Manchester, commissioners, Alzheimer's Society, industry. The research runs through the Greater Manchester Dementia Research Centre. End here.
 :::
 
 ## Subsequent investment {data-dot="501,231,198" data-dot-frag="0|none"}
