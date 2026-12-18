@@ -5,7 +5,7 @@
 The slide bodies, animations, figures, speaker notes and interactive content below
 are taken verbatim from the Roche Dublin and Alzheimer's Society executive decks.
 Only their order has changed. The one addition is the arterial spin labelling
-animation (slide 26), defined in `build_deck.py`. A Roche slide marked with the light NHS treatment and
+animation (slide 21), defined in `build_deck.py`. A Roche slide marked with the light NHS treatment and
 an executive-deck slide marked with the dark treatment are deliberate visual
 signposts: evidence and interpretation, then narrative and implementation.
 
@@ -29,35 +29,30 @@ signposts: evidence and interpretation, then narrative and implementation.
 
 ### 3. Building the local service — 8 minutes
 
-11. First procedure
-12. Local laboratory
-13. ATT treatment eligibility among referrals to the Manchester Brain Health Clinic
-14. Properties of a good biomarker and how a cut-off is set
+11. The Manchester Brain Health Centre: 2015 to 2026
+12. First procedure
+13. Local laboratory
 
 ### 4. Safe use of biomarkers — 10 minutes
 
-15. Two cut-offs for plasma pTau217: an interactive model
-16. Pre-test probability: an interactive model
-17. Vignette 1: a consumer blood test result
-18. Vignette 1: CSF result and what it means
-19. Vignette 2: trial screening without a lumbar puncture
-20. Vignette 2: what the blood test changed
+14. Two cut-offs for plasma pTau217: an interactive model
+15. Pre-test probability: an interactive model
 
 ### 5. From a clinic to a translational programme — 8 minutes
 
-21. Blood flow
-22. Artery model
-23. Two strands
-24. Joint clinic
-25. Navigate measures
-26. Arterial spin labelling: an interactive animation
-27. BHC route
-28. The partnership
+16. Blood flow
+17. Artery model
+18. Two strands
+19. Joint clinic
+20. Navigate measures
+21. Arterial spin labelling: an interactive animation
+22. BHC route
+23. The partnership
 
 ### 6. Close — 3 minutes
 
-29. Take-home messages
-30. Questions
+24. Take-home messages
+25. Questions
 
 ## Presentation notes
 

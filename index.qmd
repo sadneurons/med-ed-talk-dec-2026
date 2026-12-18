@@ -176,6 +176,60 @@ Also: mean wait 151 days against a target of 42; one in ten diagnosed within six
 
 [GMMH: seven memory clinics in five boroughs, 34,575 accepted referrals, January 2021 to July 2026. National: RCPsych National Audit of Dementia 2023/24 and 2025. Healthy years left: ONS healthy life expectancy by deprivation decile at the age of referral.]{.source}
 
+## The Manchester Brain Health Centre: 2015 to 2026 {.roche-light}
+
+[From the prevention and biomarker evidence base, through a single-clinician clinic, to a four-way partnership]{.small .muted}
+
+:::: {.tl-row}
+::: {.tl-phase}
+**Evidence and advocacy**
+2015–2019
+:::
+
+::: {.tl-track}
+[[2015]{.tl-date} FINGER trial (Lancet): multidomain lifestyle intervention preserves cognition]{.tl-pt .above img="images/timeline_images/fingertrial.png"}
+[[2017]{.tl-date} Lancet Commission: nine modifiable factors, ~35% of dementia]{.tl-pt .below img="images/timeline_images/lancetcommission.png"}
+[[Oct 2017]{.tl-date} Edinburgh Consensus proposes a Brain Health Clinic Network]{.tl-pt .above img="images/timeline_images/edinburghconsensus.png"}
+[[2018]{.tl-date} Tier-3 referral model in GMMH fails to gain traction]{.tl-pt .below}
+[[2019]{.tl-date} Oxford meeting: Dunne, Mackay, Raymont, Coulthard, Ritchie; nucleus of the UK Brain Health Coalition]{.tl-pt .above}
+[[2020]{.tl-date} Leroi BHC blueprint; Frisoni European Brain Health Service papers; Brain Health Scotland launches]{.tl-pt .below img="images/timeline_images/leroiblueprint.png"}
+:::
+::::
+
+:::: {.tl-row}
+::: {.tl-phase}
+**Starting from nothing**
+2020–2023
+:::
+
+::: {.tl-track}
+[[2020–21]{.tl-date} Biogen-sponsored BHC Consortium webinars keep the network alive through COVID]{.tl-pt .above}
+[[2021]{.tl-date} Manchester Consensus on MCI (Age and Ageing)]{.tl-pt .below img="images/timeline_images/mcrconsensus.png"}
+[[Early 2022]{.tl-date} First patients seen at Daisybank Road: one clinician, £14k MAHSC funding, CSF batched to UCL]{.tl-pt .above}
+[[Apr 2023]{.tl-date} First lumbar puncture in repurposed GMMH ECT recovery]{.tl-pt .below img="images/timeline_images/CSFRoss.png|images/timeline_images/ECSutie.png"}
+[[2023]{.tl-date} HSJ Modernising Diagnostics Award]{.tl-pt .above img="images/timeline_images/HSJaward.png"}
+[[Dec 2023]{.tl-date} Lilly / DPUK CSF data partnership begins (four UK sites; support GMMH assays)]{.tl-pt .below img="images/timeline_images/lillycsfreport.png"}
+:::
+::::
+
+:::: {.tl-row}
+::: {.tl-phase}
+**Partnership and scale**
+2024–2026
+:::
+
+::: {.tl-track}
+[[Q1 2024]{.tl-date} CSF assays move to NMGH lab with Roche; turnaround 87 to 14 days]{.tl-pt .above img="images/timeline_images/uclhlabmeasured.png|images/timeline_images/mftlabs.png"}
+[[Oct 2024]{.tl-date} Philanthropy £100k; clinic relocates to the NIHR CRF, Grafton Street; MFT and GMMH staff seconded]{.tl-pt .below img="images/timeline_images/nihrmanchestercrf.png"}
+[[2025]{.tl-date} Two HSJ awards; Roche proBrain Alliance flagship site (w/ Belfast) for Elecsys plasma pTau217]{.tl-pt .above img="images/timeline_images/hsjpartner1.jpg|images/timeline_images/hsjpartner2.png|images/timeline_images/elecsyscasestudy.png"}
+[[2025–26]{.tl-date} Philanthropy / Alzheimer's Society £1.183m SLA; GMMH–MFT–AS-GMHSCP Partnership Board; RIBA Stage 1 funded]{.tl-pt .below}
+[[Mar 2026]{.tl-date} 220 biomarker-confirmed diagnoses; Oxford Summit; Industry £50m in negotiation]{.tl-pt .above}
+[[Q3 2026]{.tl-date} Phase 2 one-stop clinic: same-day MRI with ASL, blood-first pTau217, vascular workup, cohort study]{.tl-pt .below .planned img="images/timeline_images/bhclaunch.png"}
+:::
+::::
+
+[Open marker: planned. Sources: MBHC narrative history (March 2026); Ngandu et al. 2015; Livingston et al. 2017, 2020, 2024; Ritchie et al. 2017; Dunne et al. 2021.]{.source}
+
 ## First procedure
 
 ::: {.photo}
@@ -201,43 +255,6 @@ CSF result turnaround.
 Because of the CSF service the clinic was selected for the global Roche proBrain Alliance; the plasma pTau217 blood test is set up and ready.
 :::
 
-## ATT treatment eligibility among referrals to the Manchester Brain Health Clinic {.roche-light}
-
-![](images/gmmh_bhc_eligibility_cascade.svg){fig-alt="Eligibility cascade for referrals screened for the Manchester Brain Health Clinic, as percentages of all referrals. 50% had an estimated Clinical Dementia Rating of 2 or 3, or none recorded, leaving 50% at an early stage. Age, missing history, anticoagulants, haemorrhage or stroke, seizures and frailty leave 27%. Expected values from stated rates then leave 22% going on to biomarker testing, 10% amyloid positive, 8% after MRI exclusions, 6% wanting treatment and 5% after excluding APOE e4 homozygotes."}
-
-[Manchester Brain Health Clinic triage, 26 August to 2 October 2026 (early results). CDR = Clinical Dementia Rating, estimated by a clinician from the referral. Criteria follow the UK licences for anti-amyloid antibodies.]{.source}
-
-## Properties of a good biomarker and how a cut-off is set {.roche-light}
-
-:::: {.columns}
-::: {.column width="50%"}
-**A good biomarker**
-
-- Has a stated purpose: triage, or confirmation
-- Is analytically robust: precise, stable in handling, standardised between laboratories
-- Is validated against PET, CSF or autopsy
-- Separates groups by far more than assay noise
-- Holds up across age, kidney function, ethnicity and comorbidity
-- Changes decisions, and is acceptable and affordable
-:::
-
-::: {.column width="50%"}
-**Setting a cut-off**
-
-1. Measure the marker in people whose amyloid status is known
-2. Choose the cut-off for the purpose, not for maximum accuracy alone
-3. Fix it, then test it in a separate cohort
-
-**Why two cut-offs**
-
-- A lower cut-off chosen for sensitivity rules Alzheimer's out
-- An upper cut-off chosen for specificity rules it in
-- Results in between go on to CSF or PET
-:::
-::::
-
-[Standards: triage ≥90% sensitivity; confirmation ≥90% sensitivity and specificity; uncertain zone ≤20% (Schindler et al. Nat Rev Neurol 2024; Alzheimer's Association guideline 2025).]{.source}
-
 ## Two cut-offs for plasma pTau217: an interactive model {.roche-light}
 
 ```{=html}
@@ -249,144 +266,6 @@ Because of the CSF service the clinic was selected for the global Roche proBrain
 ```{=html}
 <iframe class="journey-frame" data-src="pretest_probability.html?embed=1" title="Interactive model: positive and negative predictive value of a plasma pTau217 result against the chance of amyloid before the test, with presets for patient groups and test performance"></iframe>
 ```
-
-## Vignette 1: a consumer blood test result {.roche-light}
-
-:::: {.columns}
-::: {.column width="55%"}
-- A 65-year-old woman books a pTau217 blood test at a high-street clinic: £449, no referral needed
-- The sample is run on a Simoa assay in a laboratory in the United States
-- The result arrives by email: **high likelihood of amyloid pathology**
-- Her GP refers her to the memory service; at the Brain Health Clinic she has **mild cognitive impairment**
-- The report gives a concentration and a band, with no clinical context and no reference standard she can check
-:::
-
-::: {.column width="45%"}
-::: {.report-card}
-[Illustrative report]{.report-tag}
-
-**pTau217 (plasma)**
-
-[0.11 pg/ml]{.report-value}
-
-[HIGH likelihood of amyloid pathology]{.report-band .high}
-
-::: {.report-scale}
-[Low ≤0.040]{.lo} [Intermediate 0.041–0.069]{.mid} [High ≥0.090]{.hi}
-:::
-
-[Result sent by email. "This test is not a diagnosis."]{.report-foot}
-:::
-:::
-::::
-
-[Consumer pTau217 testing is sold in the UK from £449 with results banded as low, intermediate or high likelihood of amyloid pathology; the test is not FDA-cleared. Details altered; the report shown is illustrative.]{.source}
-
-## Vignette 1: CSF result and what it means {.roche-light}
-
-:::: {.columns}
-::: {.column width="48%"}
-**CSF, Roche Elecsys II** (illustrative values)
-
-| Measure | Result | Cut-off | |
-|:--|--:|--:|:--|
-| Aβ42 | 970 pg/ml | < 1,030 | [Positive, borderline]{.tag .orange} |
-| pTau181 | 18 pg/ml | > 27 | [Normal]{.tag .green} |
-| tTau | 210 pg/ml | > 300 | [Normal]{.tag .green} |
-| pTau181 / Aβ42 | 0.019 | > 0.023 | [Negative]{.tag .green} |
-
-Profile **A+ T−**: amyloid just over the line, no tau change. Alzheimer's pathological change, not Alzheimer's disease.
-
-**Outcome:** discharged to her GP with Brain Health Adviser follow-up and an annual review.
-:::
-
-::: {.column width="52%"}
-::: {.warning-box}
-[A wild west of tests]{.box-title}
-Different assays, different cut-offs, different bands, run in another country, with no clinician between the result and the patient.
-:::
-
-::: {.finding-box}
-[No pre-test probability]{.box-title}
-A result only means something against the chance of amyloid before the test. With 90% sensitivity and specificity, a positive result is right 79% of the time when the prior is 30%, and 50% of the time when the prior is 10%.
-:::
-
-::: {.info-box}
-[What the clinic added]{.box-title}
-A clinical assessment, a reference standard, an interpretation of a borderline result, and someone to follow her up.
-:::
-:::
-::::
-
-## Vignette 2: trial screening without a lumbar puncture {.roche-light}
-
-:::: {.columns}
-::: {.column width="55%"}
-- A 72-year-old man with **mild cognitive impairment**, keen to join a disease-modifying treatment trial
-- Takes **apixaban** for atrial fibrillation, so a lumbar puncture would mean interrupting anticoagulation; he also does not want one
-- Amyloid PET through the NHS: not funded for this purpose, and a wait of months at the trial site
-- At the Brain Health Clinic a **plasma pTau217** is taken on the clinic day and run in the local laboratory
-:::
-
-::: {.column width="45%"}
-::: {.report-card}
-[Clinic result]{.report-tag}
-
-**Plasma pTau217** (Elecsys, MFT laboratory)
-
-[Above the upper cut-off]{.report-value .small-value}
-
-[Amyloid pathology likely]{.report-band .high}
-
-::: {.report-scale}
-[Negative]{.lo} [Uncertain]{.mid} [Positive]{.hi}
-:::
-
-[Two-cut-off reading: rule-in result, no confirmatory CSF needed before referral]{.report-foot}
-:::
-:::
-::::
-
-[Illustrative case; details altered. Plasma pTau217 is used here to decide whether a trial referral is worthwhile, not as the trial's entry criterion.]{.source}
-
-## Vignette 2: what the blood test changed {.roche-light}
-
-:::: {.columns}
-::: {.column width="50%"}
-::: {.small .tight}
-**Outcome**
-
-- Referred to the trial site with the plasma result in the letter
-- Amyloid PET at trial screening **positive**; randomised eight weeks after his clinic day
-- Without the blood result: referred on clinical grounds alone, or not at all
-
-**Why it matters for trials**
-
-- About half of people with MCI referred on clinical grounds are amyloid negative at screening
-- In IDEAS, amyloid positivity among trial referrals rose from 65% before PET to 93% after it
-- A blood pre-screen does the same job at a fraction of the cost, including for people who cannot have a lumbar puncture
-:::
-:::
-
-::: {.column width="50%"}
-::: {.finding-box}
-[Who this helps]{.box-title}
-People on anticoagulants, with spinal disease, who are frail, or who decline a lumbar puncture: the group most often lost between clinic and trial.
-:::
-
-::: {.success-box}
-[What the test is for here]{.box-title}
-Triage, not confirmation: a rule-in result makes the referral worthwhile. The trial still confirms amyloid status by PET or CSF.
-:::
-
-::: {.warning-box}
-[Caveats]{.box-title}
-A result in the uncertain band still needs CSF or PET. Kidney disease and other conditions can raise plasma pTau217 independently of amyloid. Use the cut-offs set for the assay and laboratory in use.
-:::
-:::
-::::
-
-[Illustrative case; details altered. IDEAS: Rabinovici et al. JAMA 2019;321:1286–1294.]{.source}
 
 ## Blood flow
 

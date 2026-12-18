@@ -1,0 +1,40 @@
+<!-- Timeline pictures: a point written as [..]{.tl-pt img="images/photo.jpg"} shows that picture when clicked.
+     Several pictures can be given, separated by |, and are shown side by side. -->
+<div class="tl-popup" aria-hidden="true">
+  <figure>
+    <div class="tl-popup-images"></div>
+    <figcaption></figcaption>
+  </figure>
+</div>
+<script>
+(function () {
+  const popup = document.querySelector('.tl-popup');
+  const images = popup.querySelector('.tl-popup-images');
+  const caption = popup.querySelector('figcaption');
+  const isOpen = () => popup.classList.contains('open');
+  const close = () => { popup.classList.remove('open'); popup.setAttribute('aria-hidden', 'true'); };
+
+  document.addEventListener('click', (e) => {
+    if (isOpen()) { close(); return; }
+    const point = e.target.closest('.tl-pt[data-img]');
+    if (!point) return;
+    images.replaceChildren(...point.dataset.img.split('|').map((src) => {
+      const img = document.createElement('img');
+      img.src = src.trim();
+      img.alt = point.textContent.trim();
+      return img;
+    }));
+    caption.textContent = point.textContent.trim();
+    popup.classList.add('open');
+    popup.setAttribute('aria-hidden', 'false');
+  });
+
+  // Any key closes the picture without also moving the slide
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    close();
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  }, true);
+})();
+</script>

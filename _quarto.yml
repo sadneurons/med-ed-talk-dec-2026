@@ -7,6 +7,7 @@ project:
     - biomarker_cutoffs.html
     - pretest_probability.html
     - interactive/ASL-interactive.html
+    - images/timeline_images/*
 
 format:
   revealjs:
@@ -15,6 +16,7 @@ format:
       - laser-pointer.html
       - dot.html
       - slide-focus.html
+      - timeline-popup.html
     include-in-header:
       text: |
         <meta name="robots" content="noindex, nofollow">
