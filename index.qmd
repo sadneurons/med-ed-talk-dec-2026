@@ -390,16 +390,84 @@ She keeps the capacity to choose.
 7 MAISIE. Six key presses. Maisie's dot in the centre; one partner attaches on each press: GMMH, MFT, the University of Manchester, commissioners, Alzheimer's Society, industry. The research runs through the Greater Manchester Dementia Research Centre. End here.
 :::
 
-## Take-home messages {.roche-light}
+## Subsequent investment {data-dot="501,231,198" data-dot-frag="0|none"}
 
-::: {.tight}
-1. **The population:** young, deprived and increasingly diverse, with the oldest residents the least diverse. Cognitive tests built around English and British schooling will fail a growing share of them.
-2. **Clinical diagnosis is not enough:** against autopsy it is wrong in about a quarter of cases; given a biomarker, specialists change the diagnosis or management in most patients.
-3. **Diagnosis is slow and late:** national waits have risen to over four months, and half of referrals to our early-disease clinic already have moderate or severe dementia. Lateness, not pathway speed, is the largest loss.
-4. **A biomarker service can be built inside an NHS mental health trust:** one clinician and a repurposed ECT suite in 2023; a local laboratory with a 14-day turnaround in 2024; a one-stop clinic day with blood-first pTau217 in 2026.
-5. **Two cut-offs, not one:** a lower cut-off rules Alzheimer's out, an upper one rules it in, and the uncertain band goes to CSF or PET. Cut-offs belong to the assay and the laboratory that set them.
-6. **A result needs a pre-test probability:** the same "high" result means different things in a worried 65-year-old from a high-street clinic and a 72-year-old with MCI being screened for a trial.
+{{< include figures/field.html >}}
+
+::::: {.say .r-stack}
+::: {.fragment .fade-out data-fragment-index=0}
+[£14,000]{.n} First grant, 2022.
 :::
+
+::: {.fragment .fade-in-then-out data-fragment-index=0}
+One dot = £14,000. 7,000 dots.
+:::
+
+::: {.fragment .fade-in-then-out data-fragment-index=1}
+[£2m]{.n} Alzheimer's Society.
+:::
+
+::: {.fragment .fade-in-then-out data-fragment-index=2}
+[£18m]{.n} GSK: discovery science.
+:::
+
+::: {.fragment .fade-in-then-out data-fragment-index=3}
+[£51m]{.n} GSK Navigate.
+:::
+
+::: {.fragment .fade-in-then-out data-fragment-index=4}
+[£81m]{.n} National appeal (planned).
+:::
+
+::: {.fragment .fade-in-then-out data-fragment-index=5}
+[£82m]{.n} Office for Life Sciences.
+:::
+
+::: {.fragment .fade-in data-fragment-index=6}
+[£98m]{.n} actual and projected.
+:::
+:::::
+
+::: {.notes}
+5 THE MONEY. Seven key presses. The slide opens close in on one yellow dot: £14,000 from Health Innovation Manchester, 2022 (CHECK: earlier decks say MAHSC). Then about £55,000 from a Lilly CSF project (CHECK) and in-kind support from Roche.
+First press: the view pulls back over three seconds. The dot is one of 7,000, each the size of that first grant; together they are £98m.
+Then one press per funder, in order of arrival: Alzheimer's Society £2m; GSK £16m for discovery science on brain blood flow; GSK Navigate £33m cohort study (CHECK its place in the order); the planned Alzheimer's Society national appeal, £30m; Office for Life Sciences £1m, with £16m under discussion. Fainter dots are plans or under discussion.
+Seven thousand times the first grant. Being first is what was leveraged.
+:::
+
+## Society funding
+
+{{< include figures/foundation.html >}}
+
+::: {.notes}
+5 THE MONEY. Five key presses. Alzheimer's Society funding, after two years of due diligence: secured the space in the Clinical Research Facility; bound the Greater Manchester collaboration together; gave the credibility to enlist commissioners; made the clinic the ground plan for the research projects and all further investment. It let Manchester become an exemplar, with the confidence of both trusts' executives.
+:::
+
+## Christie history
+
+{{< include figures/christie.html >}}
+
+::: {.notes}
+5 THE MONEY. Two key presses. Manchester has done this before, for cancer.
+1892: the Cancer Pavilion and Home opens in a converted house off Oxford Road, from the Whitworth bequest, with £10,000 raised. 1901: renamed the Christie Hospital, 30 beds. 1914: a separate charity, the Radium Institute; £31,000 raised to buy radium.
+First press: 1932, both move to one new building in Withington. 1944, first clinical trial, in breast cancer. 1970, first clinical use of tamoxifen.
+Second press: 2008, first accredited Comprehensive Cancer Centre in the UK. 2018, first NHS high-energy proton beam centre. 2023–24: over 60,000 patients treated; the largest single-site cancer centre in Europe.
+It began with charity, a borrowed building and a small sum. Source: your Christie history slides (The Christie NHS FT, A brief history, 2025).
+:::
+
+## Planned building
+
+::: {.photo}
+![](images/bhc/mbhc-building.png){fig-alt="Architect's drawing of the planned Manchester Brain Health Centre building"}
+
+**Planned** Manchester Brain Health Centre.
+:::
+
+::: {.notes}
+5 THE MONEY. The Manchester Brain Health Centre, in bricks and mortar.
+:::
+
+<!-- ============ 6 THE UK ============ -->
 
 ## Questions {.card}
 

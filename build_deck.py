@@ -32,7 +32,10 @@ SEQUENCE = [
     ("local", "Arterial spin labelling"),
     ("alz", "BHC route"),
     ("alz", "The partnership"),
-    ("roche", "Take-home messages"),
+    ("alz", "Subsequent investment"),
+    ("alz", "Society funding"),
+    ("alz", "Christie history"),
+    ("alz", "Planned building"),
     ("alz", "Questions"),
 ]
 

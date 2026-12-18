@@ -49,10 +49,13 @@ signposts: evidence and interpretation, then narrative and implementation.
 22. BHC route
 23. The partnership
 
-### 6. Close — 3 minutes
+### 6. Funding and the planned building — 3 minutes
 
-24. Take-home messages
-25. Questions
+24. Subsequent investment
+25. Society funding
+26. Christie history
+27. Planned building
+28. Questions
 
 ## Presentation notes
 
